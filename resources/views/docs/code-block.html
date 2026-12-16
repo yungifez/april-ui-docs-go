@@ -1,0 +1,5 @@
+<div class="my-4 relative w-full h-full max-h-full" style="margin-top:0;margin-bottom:0" x-data>
+<div class="absolute flex justify-between w-full top-0 p-3.5 pb-0"><small class="text-muted-foreground title">{{docsCodeTitle .}}</small><div class="ml-auto self-end w-fit">{{template "docs.copy-button" (docsSource .)}}</div></div>
+<div class="dark:hidden h-full min-h-0 max-h-full"><div class="code-block h-full grow w-full">{{docsHighlight . false}}</div></div>
+<div class="hidden dark:block h-full min-h-0 max-h-full"><div class="code-block h-full grow w-full">{{docsHighlight . true}}</div></div>
+</div>

@@ -1,0 +1,66 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<p>April UI Go is a development port for Laravel Go 0.3.0. Use it in a Laravel Go application with <code>html/template</code> views. The API can change as the framework develops.</p>
+<h2>Requirements</h2>
+<ul>
+<li>Go 1.27.5 or later</li>
+<li>Laravel Go <code>v0.3.0</code></li>
+</ul>
+<p>The module embeds prebuilt styles and scripts. Node.js is required only to rebuild those assets.</p>
+<h2>1. Install the module</h2>
+<p>Add the module to an existing Laravel Go application:</p>
+{{template "docs.code-block" "installation-go-get"}}
+<p>The resulting <code>go.mod</code> entries are:</p>
+{{template "docs.code-block" "installation-go-mod"}}
+<p>No sibling checkout or npm build is required to use the published module.</p>
+<h2>2. Register the package</h2>
+<p>Add <code>april.New()</code> to your application's package list. Keep your existing routes and application options:</p>
+{{template "docs.code-block" "installation-go-provider"}}
+<p>The package registers the <code>april</code> view namespace, the <code>april*</code> template functions, and the assets under <code>/vendor/april/</code>.</p>
+<h2>3. Load the styles and scripts</h2>
+<p>Add these tags to your layout's <code>&lt;head&gt;</code>:</p>
+{{template "docs.code-block" "installation-go-layout"}}
+<p>The standalone script includes Alpine and its focus, collapse, and anchor plugins. Load it once. If your application already starts Alpine, use the ESM integration below.</p>
+<p>The package stylesheet includes the component styles and default theme. Use your application's Tailwind CSS 4 build for additional utility classes in your own templates. Import the module's <code>resources/theme.css</code> in that build and include your application views as a Tailwind source.</p>
+<h2>4. Render a component</h2>
+<p>Render a component with <code>{{"{{"}}template &quot;april::name&quot; (dict ...)}}</code>. Pass plain content as <code>Slot</code>, or render a named block with <code>render</code> for nested markup:</p>
+{{template "docs.code-block" "installation-go-component"}}
+<p>Pass HTML attributes through <code>Attrs</code>. Tailwind class conflicts are resolved with <code>tailwind-merge-go</code>.</p>
+<h2>Nested components</h2>
+<p>Pass auxiliary regions such as <code>Trigger</code>, <code>Content</code>, <code>Title</code>, and <code>Description</code> as fields. Use <code>render</code> with a <code>{{"{{"}}define}}</code> block when a region contains other components:</p>
+{{template "docs.code-block" "installation-go-nested"}}
+<p>These are standard <code>html/template</code> calls. The port does not add Blade tags. Plain strings are escaped automatically; <code>template.HTML</code> and <code>render</code> output are trusted markup.</p>
+<h2>Optional rich text editor</h2>
+<p>Load the editor bundle <strong>before</strong> the standalone script, only on pages that render <code>april::editor</code>:</p>
+{{template "docs.code-block" "installation-go-editor"}}
+<p>TipTap stays out of the core JavaScript bundle.</p>
+<h2>Existing Alpine applications</h2>
+<p>Use <code>april.esm.js</code> instead of the standalone script if your application already starts Alpine. Resolve its URL with <code>vendorAsset &quot;april&quot; &quot;april.esm.js&quot;</code>, or copy it into your application bundle. Import <code>registerApril</code> from that ESM file. Register Alpine's focus, collapse, and anchor plugins, call <code>registerApril(Alpine)</code>, and start Alpine once. If you use the editor, also import <code>editor</code> from <code>dist/editor.esm.js</code> and register it with <code>Alpine.data('editor', editor)</code> before starting Alpine.</p>
+<h2>Build from a local checkout</h2>
+<p>Use a local checkout when you change component templates or rebuild the package assets. Keep the application and library in sibling directories:</p>
+{{template "docs.code-block" "installation-go-clone"}}
+<p>For local development, point the module at your checkout with a <code>replace</code> directive:</p>
+{{template "docs.code-block" "installation-go-replace"}}
+<p>Rebuild package assets after changing JavaScript or styles. Restart your application after changing Go code or embedded views.</p>
+<h2>Run this documentation site</h2>
+<p>Keep <code>april-ui-docs-go</code> beside <code>april-ui-go</code>. From the docs checkout:</p>
+{{template "docs.code-block" "installation-go-docs"}}
+<p>Copy <code>.env.example</code> only when you do not already have a <code>.env</code> file. Open <a href="http://127.0.0.1:8788">http://127.0.0.1:8788</a> to test the live components.</p>
+<h2>Status and limitations</h2>
+<ul>
+<li><strong>Early POC:</strong> the API can change as Laravel Go develops. Compatibility with later framework versions is not established.</li>
+<li><strong>Pinned framework:</strong> this release targets Laravel Go <code>v0.3.0</code> and Go 1.27.5 or later.</li>
+<li><strong>JavaScript interactions:</strong> Go renders the templates. Alpine.js handles browser state, keyboard controls, and interactive behavior.</li>
+<li><strong>No Livewire integration:</strong> the PHP package's Livewire bindings and server-side data-table adapter are not supported.</li>
+<li><strong>Native <code>html/template</code> API:</strong> use <code>template</code>, <code>dict</code>, <code>render</code>, and <code>define</code>. Blade tags are not available.</li>
+<li><strong>No PHP tooling or Go starter kit:</strong> Artisan publishing, update, doctor, and MCP commands belong to the PHP package.</li>
+<li><strong>Application integration:</strong> connect server validation and data loading yourself. Pass validation text through the <code>input-group</code> component's <code>Message</code> field.</li>
+<li><strong>Tailwind scope:</strong> the prebuilt stylesheet covers package components. Compile additional application utilities with your own Tailwind CSS 4 build.</li>
+<li><strong>Class merging:</strong> <code>tailwind-merge-go</code> resolves utility conflicts. PHP <code>tailwind_merge</code> configuration is not supported.</li>
+<li><strong>Port coverage:</strong> 109 templates are included. This does not guarantee complete API or visual parity with every PHP component and integration.</li>
+</ul>
+<p>The port has automated render and browser checks. Treat this release as a POC to evaluate and iterate on.
+This is an independent port, not an official Laravel package.</p>
+
+{{end}}

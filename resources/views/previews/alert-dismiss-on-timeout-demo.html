@@ -1,0 +1,13 @@
+{{template "april::alert" (dict
+    "DismissOnTimeout" true
+    "Timeout" "5000"
+    "Icon" (render "alert-dismiss-on-timeout-demo.icon" .)
+    "Title" "Heads up!"
+    "Description" "You can add components to your app using the cli.")}}
+
+{{define "alert-dismiss-on-timeout-demo.icon"}}
+<svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19h8"/>
+    <path d="m4 17 6-6-6-6"/>
+</svg>
+{{end}}

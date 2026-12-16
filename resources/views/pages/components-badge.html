@@ -1,0 +1,21 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "badge-demo" "Preview" (render "previews.badge-demo" $))}}
+<h2>Variant examples</h2>
+<p>The badge component comes in multiple variants</p>
+<h3>Default</h3>
+{{template "docs.preview" (dict "Name" "badge-demo" "Preview" (render "previews.badge-demo" $))}}
+<hr>
+<h3>Secondary</h3>
+{{template "docs.preview" (dict "Name" "badge-secondary-demo" "Preview" (render "previews.badge-secondary-demo" $))}}
+<hr>
+<h3>Outline</h3>
+{{template "docs.preview" (dict "Name" "badge-outline-demo" "Preview" (render "previews.badge-outline-demo" $))}}
+<hr>
+<h3>Destructive</h3>
+{{template "docs.preview" (dict "Name" "badge-destructive-demo" "Preview" (render "previews.badge-destructive-demo" $))}}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

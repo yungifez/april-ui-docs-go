@@ -1,0 +1,38 @@
+{{template "april::collapsible" (dict
+    "Trigger" (render "collapsible-demo.trigger" .)
+    "Content" (render "collapsible-demo.content" .)
+    "ContentAttrs" (dict "class" "flex flex-col gap-2")
+    "Attrs" (dict "class" "flex w-full max-w-md flex-col gap-2 rounded-lg border p-4"))}}
+
+{{define "collapsible-demo.button"}}
+<svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5"/>
+    <path d="m7 9 5-5 5 5"/>
+</svg>
+{{end}}
+
+{{define "collapsible-demo.trigger"}}
+<div class="flex items-center justify-between gap-4 px-4">
+    <h4 class="text-sm font-semibold">Order #4189</h4>
+    {{template "april::button" (dict
+        "Slot" (render "collapsible-demo.button" .)
+        "Variant" "ghost"
+        "Size" "icon"
+        "Attrs" (dict "class" "size-8" "aria-label" "Toggle details"))}}
+</div>
+<div class="flex items-center justify-between rounded-md border px-4 py-2 text-sm">
+    <span class="text-muted-foreground">Status</span>
+    <span class="font-medium">Shipped</span>
+</div>
+{{end}}
+
+{{define "collapsible-demo.content"}}
+<div class="rounded-md border px-4 py-2 text-sm">
+    <p class="font-medium">Shipping address</p>
+    <p class="text-muted-foreground">100 Market St, San Francisco</p>
+</div>
+<div class="rounded-md border px-4 py-2 text-sm">
+    <p class="font-medium">Items</p>
+    <p class="text-muted-foreground">2x Studio Headphones</p>
+</div>
+{{end}}

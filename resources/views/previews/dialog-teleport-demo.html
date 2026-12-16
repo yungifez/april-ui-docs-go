@@ -1,0 +1,32 @@
+{{template "april::dialog" (dict
+    "Trigger" (render "dialog-teleport-demo.trigger" .)
+    "Content" (render "dialog-teleport-demo.content" .)
+    "ContentAttrs" (dict "class" "sm:max-w-[425px]")
+    "Attrs" (dict "dismissable" true "x-teleport" "body"))}}
+
+{{define "dialog-teleport-demo.trigger"}}
+{{template "april::button" (dict "Slot" "Edit Profile" "Variant" "outline")}}
+{{end}}
+
+{{define "dialog-teleport-demo.dialog-footer"}}
+{{template "april::button" (dict "Slot" "Save changes" "Attrs" (dict "class" "justify-center"))}}
+{{end}}
+
+{{define "dialog-teleport-demo.content"}}
+{{template "april::dialog-header" (dict
+    "Title" "Edit profile"
+    "Description" "Make changes to your profile here. Click save when you're done.")}}
+<div class="grid gap-4 py-4">
+    <div class="grid grid-cols-4 items-center gap-4">
+        {{template "april::label" (dict "Slot" "Name" "Attrs" (dict "for" "name-3" "class" "text-right"))}}
+        {{template "april::input" (dict "Attrs" (dict "id" "name-3" "value" "Pedro Duarte" "class" "col-span-3"))}}
+    </div>
+    <div class="grid grid-cols-4 items-center gap-4">
+        {{template "april::label" (dict
+            "Slot" "Username"
+            "Attrs" (dict "class" "text-right" "for" "username-3" "class" "text-right"))}}
+        {{template "april::input" (dict "Attrs" (dict "class" "col-span-3" "id" "username-3" "value" "@peduarte"))}}
+    </div>
+</div>
+{{template "april::dialog-footer" (dict "Slot" (render "dialog-teleport-demo.dialog-footer" .))}}
+{{end}}

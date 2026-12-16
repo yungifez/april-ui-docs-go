@@ -1,0 +1,11 @@
+{{template "april::select" (dict
+    "Slot" (render "select-option-demo.select" .)
+    "Name" "fruit"
+    "Attrs" (dict "class" "w-72"))}}
+
+{{define "select-option-demo.select"}}
+{{template "april::select-option" (dict "Slot" "Apple" "Value" "apple")}}
+{{template "april::select-option" (dict "Slot" "Banana" "Value" "banana" "Selected" true)}}
+{{template "april::select-option" (dict "Slot" "Blueberry" "Value" "blueberry")}}
+{{template "april::select-option" (dict "Slot" "Grape" "Value" "grape" "Disabled" true)}}
+{{end}}

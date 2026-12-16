@@ -1,0 +1,15 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<p>April UI Go brings April UI components to Laravel Go 0.3.0. Render views with Go's <code>html/template</code>, style them with Tailwind CSS 4, and keep browser interactions in Alpine.js.</p>
+<p>This is an early POC release. The library and framework APIs can change. Livewire integration and PHP tooling are not included.</p>
+<h2>Get started</h2>
+<p>Follow the <a href="/docs/0.1.0/installation">installation guide</a>, then open a component page to test its live preview and copy its template source.</p>
+<h2>Compose components</h2>
+<p>Render a component with <code>{{"{{"}}template &quot;april::name&quot; (dict ...)}}</code>. Pass the main content as <code>Slot</code>. Pass auxiliary regions such as <code>Trigger</code>, <code>Title</code>, and <code>Description</code> as fields. Use <code>render</code> with a <code>{{"{{"}}define}}</code> block to pass markup that contains other components.</p>
+<h2>Included components</h2>
+<p>The port includes 109 component templates with Alpine interactions, attribute forwarding, Tailwind class merging, and separate editor assets. The component pages follow the original April UI documentation layout.</p>
+<h2>Original April UI</h2>
+<p><a href="https://aprilui.dev/examples">Examples</a>, <a href="https://aprilui.dev/blocks">Blocks</a>, <a href="https://aprilui.dev/customize">Customize</a>, and <a href="https://aprilui.dev/showcase/skuul">Skuul</a> open the original PHP site's pages. Their source targets the PHP package.</p>
+
+{{end}}

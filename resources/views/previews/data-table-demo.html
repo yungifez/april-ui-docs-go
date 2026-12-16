@@ -1,0 +1,28 @@
+{{- $team := list
+    (dict "id" 1 "name" "Olivia Martin" "email" "olivia@example.com" "role" "Owner" "status" "Active")
+    (dict "id" 2 "name" "Jackson Lee" "email" "jackson@example.com" "role" "Developer" "status" "Active")
+    (dict "id" 3 "name" "Isabella Nguyen" "email" "isabella@example.com" "role" "Designer" "status" "Invited")
+    (dict "id" 4 "name" "William Kim" "email" "william@example.com" "role" "Support" "status" "Active")}}
+{{- $columns := list
+    (dict "key" "name" "label" "Name" "sortable" true)
+    (dict "key" "email" "label" "Email" "sortable" true)
+    (dict "key" "role" "label" "Role" "sortable" true)
+    (dict "key" "status" "label" "Status")}}
+{{template "april::data-table" (dict
+    "Data" $team
+    "Columns" $columns
+    "Searchable" true
+    "Selectable" true
+    "Paginated" true
+    "PerPage" 3
+    "Caption" "A list of your team members and their roles."
+    "Actions" (render "data-table-demo.actions" .)
+    "CellSlots" (dict "status" (render "data-table-demo.status" .)))}}
+
+{{define "data-table-demo.status"}}
+<span class="rounded-full bg-emerald-500/15 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300" x-text="row.status"></span>
+{{end}}
+
+{{define "data-table-demo.actions"}}
+{{template "april::button" (dict "Size" "sm" "Variant" "ghost" "Attrs" (dict "x-text" "`Edit ${row.name}`"))}}
+{{end}}

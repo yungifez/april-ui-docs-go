@@ -1,0 +1,4 @@
+{{template "april::calendar" (dict
+    "Mode" "single"
+    "Disabled" (dict "before" (index .Dates "0") "after" (index .Dates "10"))
+    "Attrs" (dict "class" "rounded-md border"))}}

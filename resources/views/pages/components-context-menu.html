@@ -1,0 +1,11 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "context-menu-demo" "Preview" (render "previews.context-menu-demo" $))}}
+<p>Put the context-menu target in the named <code>trigger</code> argument. Put the repeatable menu items in the named <code>Content</code> field. The <code>Slot</code> field remains supported for existing code.</p>
+{{template "docs.code-block" "block-78"}}
+<p>Use <code>context-menu-label</code> and <code>context-menu-separator</code> to organize larger menus. The menu closes after an item is selected, when Escape is pressed, or when the user clicks elsewhere.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

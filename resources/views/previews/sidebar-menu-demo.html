@@ -1,0 +1,53 @@
+{{template "april::sidebar" (dict
+    "Collapsible" "none"
+    "Content" (render "sidebar-menu-demo.content" .)
+    "Attrs" (dict "class" "w-64 border rounded-lg"))}}
+
+{{define "sidebar-menu-demo.sidebar-menu-item"}}
+{{template "april::sidebar-menu-button-link" (dict "Slot" "Design system" "Active" true "Attrs" (dict "href" "#"))}}
+{{template "april::sidebar-menu-badge" (dict "Slot" "24")}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-menu-sub-item"}}
+{{template "april::sidebar-menu-sub-button" (dict "Slot" "Landing page" "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-menu-sub-item-2"}}
+{{template "april::sidebar-menu-sub-button" (dict "Slot" "Pricing" "Active" true "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-menu-sub"}}
+{{template "april::sidebar-menu-sub-item" (dict "Slot" (render "sidebar-menu-demo.sidebar-menu-sub-item" .))}}
+{{template "april::sidebar-menu-sub-item" (dict "Slot" (render "sidebar-menu-demo.sidebar-menu-sub-item-2" .))}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-menu-item-2"}}
+{{template "april::sidebar-menu-button-link" (dict "Slot" "Marketing site" "Attrs" (dict "href" "#"))}}
+{{template "april::sidebar-menu-action" (dict "Slot" "..." "ShowOnHover" true)}}
+{{template "april::sidebar-menu-sub" (dict "Slot" (render "sidebar-menu-demo.sidebar-menu-sub" .))}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-menu-item-3"}}
+{{template "april::sidebar-menu-skeleton" (dict "ShowIcon" true)}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-menu"}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-menu-demo.sidebar-menu-item" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-menu-demo.sidebar-menu-item-2" .))}}
+{{template "april::sidebar-separator" (dict)}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-menu-demo.sidebar-menu-item-3" .))}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-group-content"}}
+{{template "april::sidebar-menu" (dict "Slot" (render "sidebar-menu-demo.sidebar-menu" .))}}
+{{end}}
+
+{{define "sidebar-menu-demo.sidebar-group"}}
+{{template "april::sidebar-group-label" (dict "Slot" "Projects")}}
+{{template "april::sidebar-group-action" (dict "Slot" "+")}}
+{{template "april::sidebar-group-content" (dict "Slot" (render "sidebar-menu-demo.sidebar-group-content" .))}}
+{{end}}
+
+{{define "sidebar-menu-demo.content"}}
+{{template "april::sidebar-group" (dict "Slot" (render "sidebar-menu-demo.sidebar-group" .))}}
+{{end}}

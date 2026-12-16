@@ -1,0 +1,12 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "data-table-demo" "Preview" (render "previews.data-table-demo" $))}}
+<p>Pass row data and column definitions to enable the interactive table. It supports sorting, full-table search, row selection, pagination, an empty state, and <code>query-change</code> / <code>selection-change</code> events for an application server integration.</p>
+{{template "docs.code-block" "block-80"}}
+<p>Columns accept <code>key</code>, <code>label</code>, <code>sortable</code>, <code>searchable</code>, and <code>align</code> (<code>left</code>, <code>center</code>, or <code>right</code>). Pass captured cell markup through <code>cellSlots={&quot;status&quot;: status_cell}</code> to customize the status column. Alpine exposes <code>row</code> inside that markup. Use the <code>header</code> and <code>body</code> arguments for static tables without <code>columns</code>.</p>
+<h2>Controlled data</h2>
+<p>Pass <code>pagination</code> with <code>mode: controlled</code> when another system owns the query. April displays the supplied page and emits <code>query-change</code>; it does not choose an API client or backend transport. Send a <code>data-table:sync</code> browser event with <code>{ id, data, pagination }</code> to replace the visible page without remounting the component.</p>
+<p>Livewire integration is not included in April UI Go.</p>
+
+{{end}}

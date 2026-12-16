@@ -1,0 +1,121 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<p>Every component marks its parts with <code>data-slot</code>, and every component that has state reports it with <code>data-state</code>.
+Both use the same names as ShadCn, so a stylesheet written for ShadCn works here.</p>
+<p>This means you can restyle a component without publishing it and without touching Alpine.</p>
+<h2>Slots</h2>
+<p><code>data-slot</code> names a part. A component with one element has one slot. A component built from several elements names
+each one:</p>
+{{template "docs.code-block" "block-147"}}
+<p>Target a part from your CSS:</p>
+{{template "docs.code-block" "block-148"}}
+<p>Or from a Tailwind class on a parent:</p>
+{{template "docs.code-block" "block-149"}}
+{{template "april::alert" (dict "Description" (render "page.callout-1" $) "Attrs" (dict "class" "my-2"))}}
+<hr>
+<h2>State</h2>
+<p><code>data-state</code> says what the component is doing. The value depends on the component:</p>
+{{template "docs.code-block" "block-150"}}
+<p>Tailwind can do the same with the <code>data-</code> variant:</p>
+{{template "docs.code-block" "block-151"}}
+<hr>
+<h2>Which components report state</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Attribute</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accordion-item</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>alert</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>banner</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>date-picker</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>dialog</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>dropdown-menu</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>dropdown-menu-sub</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>popover</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>select</td>
+<td><code>data-state</code>, <code>data-disabled</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>sheet</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+<tr>
+<td>sidebar</td>
+<td><code>data-state</code>, <code>data-side</code>, <code>data-variant</code>, <code>data-collapsible</code></td>
+<td>expanded, collapsed</td>
+</tr>
+<tr>
+<td>switch</td>
+<td><code>data-state</code>, <code>data-disabled</code></td>
+<td>checked, unchecked</td>
+</tr>
+<tr>
+<td>tabs-trigger</td>
+<td><code>data-state</code></td>
+<td>active, inactive</td>
+</tr>
+<tr>
+<td>tabs-content</td>
+<td><code>data-state</code></td>
+<td>active, inactive</td>
+</tr>
+<tr>
+<td>tooltip</td>
+<td><code>data-state</code></td>
+<td>open, closed</td>
+</tr>
+</tbody>
+</table>
+{{template "april::alert" (dict "Description" (render "page.callout-2" $) "Attrs" (dict "class" "my-2"))}}
+
+{{end}}
+
+{{define "page.callout-1"}}<p>When a component wraps another one, the outer name wins. <code>sidebar-input</code> renders an input with
+<code>data-slot=&quot;sidebar-input&quot;</code>, not <code>data-slot=&quot;input&quot;</code>.</p>
+{{end}}
+
+{{define "page.callout-2"}}<p>Animation classes such as <code>animate-in</code> and <code>slide-in-from-right</code> are not part of Tailwind. If you want them, install
+<a href="https://github.com/Wombosvideo/tw-animate-css">tw-animate-css</a>. Without it those classes produce no CSS. The
+components animate with Alpine transitions either way.</p>
+{{end}}

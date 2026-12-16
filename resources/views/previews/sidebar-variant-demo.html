@@ -1,0 +1,54 @@
+{{template "april::sidebar-layout" (dict
+    "Slot" (render "sidebar-variant-demo.sidebar-layout" .)
+    "Attrs" (dict "class" "min-h-[620px] border rounded-lg overflow-hidden"))}}
+
+{{define "sidebar-variant-demo.header"}}
+<span class="font-semibold px-2">Acme Inc</span>
+{{end}}
+
+{{define "sidebar-variant-demo.sidebar-menu-button-link"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+</svg>
+<span>Inbox</span>
+{{end}}
+
+{{define "sidebar-variant-demo.sidebar-menu-item"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-variant-demo.sidebar-menu-button-link" .)
+    "Active" true
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-variant-demo.sidebar-menu"}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-variant-demo.sidebar-menu-item" .))}}
+{{end}}
+
+{{define "sidebar-variant-demo.sidebar-group-content"}}
+{{template "april::sidebar-menu" (dict "Slot" (render "sidebar-variant-demo.sidebar-menu" .))}}
+{{end}}
+
+{{define "sidebar-variant-demo.sidebar-group"}}
+{{template "april::sidebar-group-content" (dict "Slot" (render "sidebar-variant-demo.sidebar-group-content" .))}}
+{{end}}
+
+{{define "sidebar-variant-demo.content"}}
+{{template "april::sidebar-group" (dict "Slot" (render "sidebar-variant-demo.sidebar-group" .))}}
+{{end}}
+
+{{define "sidebar-variant-demo.sidebar-inset"}}
+{{template "april::sidebar-trigger" (dict)}}
+<p class="mt-4 text-sm text-muted-foreground">The floating variant rounds the panel and adds a border.</p>
+{{end}}
+
+{{define "sidebar-variant-demo.sidebar-layout"}}
+{{template "april::sidebar" (dict
+    "Variant" "floating"
+    "Collapsible" "icon"
+    "Header" (render "sidebar-variant-demo.header" .)
+    "Content" (render "sidebar-variant-demo.content" .))}}
+{{template "april::sidebar-inset" (dict
+    "Slot" (render "sidebar-variant-demo.sidebar-inset" .)
+    "Attrs" (dict "class" "p-4"))}}
+{{end}}

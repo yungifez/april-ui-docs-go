@@ -1,0 +1,20 @@
+<div class="space-y-4">
+    {{template "april::button-group" (dict
+        "Slot" (render "button-group-demo.button-group" .)
+        "Attrs" (dict "aria-label" "Text alignment"))}}
+    {{template "april::button-group" (dict
+        "Slot" (render "button-group-demo.button-group-2" .)
+        "Orientation" "vertical"
+        "Attrs" (dict "aria-label" "Actions"))}}
+</div>
+
+{{define "button-group-demo.button-group"}}
+{{template "april::button" (dict "Slot" "Left" "Variant" "outline")}}
+{{template "april::button" (dict "Slot" "Center" "Variant" "outline")}}
+{{template "april::button" (dict "Slot" "Right" "Variant" "outline")}}
+{{end}}
+
+{{define "button-group-demo.button-group-2"}}
+{{template "april::button" (dict "Slot" "Archive" "Variant" "outline")}}
+{{template "april::button" (dict "Slot" "Report" "Variant" "outline")}}
+{{end}}

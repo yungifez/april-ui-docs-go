@@ -1,0 +1,13 @@
+{{template "april::combobox" (dict
+    "Slot" (render "combobox-demo.combobox" .)
+    "Name" "framework"
+    "Placeholder" "Select a framework"
+    "Empty" "No framework found."
+    "Attrs" (dict "class" "max-w-sm" "x-teleport" "body"))}}
+
+{{define "combobox-demo.combobox"}}
+{{template "april::combobox-option" (dict "Slot" "Laravel" "Value" "laravel")}}
+{{template "april::combobox-option" (dict "Slot" "Livewire" "Value" "livewire")}}
+{{template "april::combobox-option" (dict "Slot" "Alpine.js" "Value" "alpine")}}
+{{template "april::combobox-option" (dict "Slot" "Tailwind CSS" "Value" "tailwind")}}
+{{end}}

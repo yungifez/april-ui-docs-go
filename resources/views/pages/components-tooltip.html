@@ -1,0 +1,14 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "tooltip-demo" "Preview" (render "previews.tooltip-demo" $))}}
+<hr>
+<h2>Silencing a tooltip</h2>
+<p>Pass <code>:disabled=&quot;true&quot;</code> to keep a tooltip mounted but quiet. Bind it when a tooltip only helps some of the time, such
+as a sidebar label that the reader can already see once the sidebar opens.</p>
+{{template "docs.code-block" "block-145"}}
+<p>A silenced tooltip keeps its trigger and its <code>aria-describedby</code>, so nothing moves on the page when you turn it off.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

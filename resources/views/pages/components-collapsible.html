@@ -1,0 +1,68 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "collapsible-demo" "Preview" (render "previews.collapsible-demo" $))}}
+<h2>Usage</h2>
+<p>Use <code>trigger</code> for the control and <code>content</code> for the panel. The panel stays hidden until the trigger is activated.</p>
+{{template "docs.code-block" "block-69"}}
+<h2>Composition</h2>
+<p>The component has two content arguments:</p>
+{{template "docs.code-block" "block-71"}}
+<p>Keep the trigger and content in the same <code>april.collapsible()</code> component. The component connects them with <code>id</code>, <code>aria-controls</code>, and <code>aria-labelledby</code> attributes.</p>
+<h2>Controlled state</h2>
+<p>Use <code>open</code> to start expanded. Use <code>x-model</code> when another state owns the value.</p>
+{{template "docs.code-block" "block-70"}}
+<h2>Nested panels</h2>
+<p>Place another <code>april.collapsible()</code> in the content argument to create a nested panel.</p>
+{{template "docs.code-block" "block-199"}}
+<h2>API reference</h2>
+<h3>Props</h3>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Starts the panel in the open state.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Prevents the trigger from changing the state.</td>
+</tr>
+</tbody>
+</table>
+<h3>Content arguments</h3>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trigger</code></td>
+<td>The button or control that toggles the panel.</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>The panel content.</td>
+</tr>
+</tbody>
+</table>
+<p>The root, trigger, and content expose <code>data-state=&quot;open&quot;</code> or <code>data-state=&quot;closed&quot;</code> for styling. The root exposes <code>data-disabled</code> when the component is disabled.</p>
+<p>Press Enter or Space on the trigger to toggle the panel.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

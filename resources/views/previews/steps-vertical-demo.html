@@ -1,0 +1,6 @@
+{{- $steps := list
+    (dict "value" 1 "label" "Account" "description" "Create your account" "href" "#account")
+    (dict "value" 2 "label" "Profile" "description" "Add your details")
+    (dict "value" 3 "label" "Preferences" "description" "Choose your settings")
+    (dict "value" 4 "label" "Review" "description" "Confirm your choices")}}
+{{template "april::steps" (dict "Orientation" "vertical" "Items" $steps "Current" "2")}}

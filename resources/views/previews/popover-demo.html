@@ -1,0 +1,38 @@
+{{template "april::popover" (dict
+    "Trigger" (render "popover-demo.trigger" .)
+    "Content" (render "popover-demo.content" .)
+    "ContentAttrs" (dict "class" "w-80")
+    "Attrs" (dict "x-teleport" "body"))}}
+
+{{define "popover-demo.trigger"}}
+{{template "april::button" (dict "Slot" "Open popover" "Variant" "outline")}}
+{{end}}
+
+{{define "popover-demo.content"}}
+<div class="grid gap-4">
+    <div class="space-y-2">
+        <h4 class="font-medium leading-none">Dimensions</h4>
+        <p class="text-sm text-muted-foreground">
+            Set the dimensions for the layer.
+        </p>
+    </div>
+    <div class="grid gap-2">
+        <div class="grid grid-cols-3 items-center gap-4">
+            {{template "april::label" (dict "Slot" "Width" "Attrs" (dict "for" "width"))}}
+            {{template "april::input" (dict "Attrs" (dict "id" "width" "value" "100%" "class" "col-span-2 h-8"))}}
+        </div>
+        <div class="grid grid-cols-3 items-center gap-4">
+            {{template "april::label" (dict "Slot" "Max. width" "Attrs" (dict "for" "maxWidth"))}}
+            {{template "april::input" (dict "Attrs" (dict "id" "maxWidth" "value" "300px" "class" "col-span-2 h-8"))}}
+        </div>
+        <div class="grid grid-cols-3 items-center gap-4">
+            {{template "april::label" (dict "Slot" "Height" "Attrs" (dict "for" "height"))}}
+            {{template "april::input" (dict "Attrs" (dict "id" "height" "value" "25px" "class" "col-span-2 h-8"))}}
+        </div>
+        <div class="grid grid-cols-3 items-center gap-4">
+            {{template "april::label" (dict "Slot" "Max. height" "Attrs" (dict "for" "maxHeight"))}}
+            {{template "april::input" (dict "Attrs" (dict "id" "maxHeight" "value" "none" "class" "col-span-2 h-8"))}}
+        </div>
+    </div>
+</div>
+{{end}}

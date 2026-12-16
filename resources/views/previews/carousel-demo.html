@@ -1,0 +1,52 @@
+<div class="grid gap-8 lg:grid-cols-2">
+    <div class="space-y-3">
+        <p class="text-sm font-medium">Horizontal, looping</p>
+        {{template "april::carousel" (dict
+            "Slot" (render "carousel-demo.carousel" .)
+            "Attrs" (dict "class" "mx-auto w-full max-w-md rounded-lg border p-2"))}}
+    </div>
+    <div class="space-y-3">
+        <p class="text-sm font-medium">Vertical, bounded</p>
+        {{template "april::carousel" (dict
+            "Slot" (render "carousel-demo.carousel-2" .)
+            "Orientation" "vertical"
+            "Looping" false
+            "Attrs" (dict "class" "mx-auto h-64 w-full max-w-md rounded-lg border p-2"))}}
+    </div>
+</div>
+
+{{define "carousel-demo.carousel-item"}}
+<div class="flex aspect-video items-center justify-center rounded-md bg-primary p-6 text-2xl font-semibold text-primary-foreground">First slide</div>
+{{end}}
+
+{{define "carousel-demo.carousel-item-2"}}
+<div class="flex aspect-video items-center justify-center rounded-md bg-secondary p-6 text-2xl font-semibold text-secondary-foreground">Second slide</div>
+{{end}}
+
+{{define "carousel-demo.carousel-item-3"}}
+<div class="flex aspect-video items-center justify-center rounded-md bg-muted p-6 text-2xl font-semibold">Third slide</div>
+{{end}}
+
+{{define "carousel-demo.carousel"}}
+{{template "april::carousel-item" (dict "Slot" (render "carousel-demo.carousel-item" .))}}
+{{template "april::carousel-item" (dict "Slot" (render "carousel-demo.carousel-item-2" .))}}
+{{template "april::carousel-item" (dict "Slot" (render "carousel-demo.carousel-item-3" .))}}
+{{end}}
+
+{{define "carousel-demo.carousel-item-4"}}
+<div class="flex h-60 items-center justify-center rounded-md bg-muted p-6 text-lg font-semibold">Top</div>
+{{end}}
+
+{{define "carousel-demo.carousel-item-5"}}
+<div class="flex h-60 items-center justify-center rounded-md bg-secondary p-6 text-lg font-semibold text-secondary-foreground">Middle</div>
+{{end}}
+
+{{define "carousel-demo.carousel-item-6"}}
+<div class="flex h-60 items-center justify-center rounded-md bg-primary p-6 text-lg font-semibold text-primary-foreground">Bottom</div>
+{{end}}
+
+{{define "carousel-demo.carousel-2"}}
+{{template "april::carousel-item" (dict "Slot" (render "carousel-demo.carousel-item-4" .))}}
+{{template "april::carousel-item" (dict "Slot" (render "carousel-demo.carousel-item-5" .))}}
+{{template "april::carousel-item" (dict "Slot" (render "carousel-demo.carousel-item-6" .))}}
+{{end}}

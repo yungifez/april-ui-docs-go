@@ -1,0 +1,59 @@
+{{template "april::attachment-group" (dict
+    "Slot" (render "attachment-demo.attachment-group" .)
+    "Attrs" (dict "class" "max-w-xl"))}}
+
+{{define "attachment-demo.media"}}
+<svg class="text-muted-foreground" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+    <path d="M14 2v5a1 1 0 0 0 1 1h5"/>
+    <path d="M10 9H8"/>
+    <path d="M16 13H8"/>
+    <path d="M16 17H8"/>
+</svg>
+{{end}}
+
+{{define "attachment-demo.content"}}
+<p class="truncate font-medium">project-brief.pdf</p>
+<p class="text-sm text-muted-foreground">PDF · 2.4 MB</p>
+{{end}}
+
+{{define "attachment-demo.attachment-action"}}
+<svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/>
+    <path d="m6 6 12 12"/>
+</svg>
+{{end}}
+
+{{define "attachment-demo.actions"}}
+{{template "april::attachment-action" (dict
+    "Slot" (render "attachment-demo.attachment-action" .)
+    "Attrs" (dict "aria-label" "Remove project brief"))}}
+{{end}}
+
+{{define "attachment-demo.media-2"}}
+<svg class="text-muted-foreground" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/>
+    <path d="M14 2v5a1 1 0 0 0 1 1h5"/>
+    <path d="M12 12v6"/>
+    <path d="m15 15-3-3-3 3"/>
+</svg>
+{{end}}
+
+{{define "attachment-demo.content-2"}}
+<p class="truncate font-medium">design-assets.zip</p>
+<p class="text-sm text-muted-foreground">Uploading · 64%</p>
+{{end}}
+
+{{define "attachment-demo.attachment-group"}}
+{{template "april::attachment" (dict
+    "State" "done"
+    "Media" (render "attachment-demo.media" .)
+    "Content" (render "attachment-demo.content" .)
+    "Actions" (render "attachment-demo.actions" .)
+    "Attrs" (dict "class" "min-w-[280px]"))}}
+{{template "april::attachment" (dict
+    "State" "uploading"
+    "Media" (render "attachment-demo.media-2" .)
+    "Content" (render "attachment-demo.content-2" .)
+    "Attrs" (dict "class" "min-w-[280px]"))}}
+{{end}}

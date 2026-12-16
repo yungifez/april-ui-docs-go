@@ -1,0 +1,7 @@
+<div class="w-full max-w-2xl space-y-6">
+    {{template "april::editor" (dict "Name" "message" "Placeholder" "Write a message...")}}
+    {{template "april::editor" (dict
+        "Buttons" (list "bold" "italic" "bullet-list" "ordered-list" "undo" "redo")
+        "Value" "<p>This toolbar uses the array syntax.</p>"
+        "Attrs" (dict "class" "max-w-xl"))}}
+</div>

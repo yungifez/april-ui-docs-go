@@ -1,0 +1,19 @@
+{{template "april::alert-dialog" (dict
+    "Trigger" (render "alert-dialog-demo.trigger" .)
+    "Content" (render "alert-dialog-demo.content" .))}}
+
+{{define "alert-dialog-demo.trigger"}}
+{{template "april::button" (dict "Slot" "Delete account" "Variant" "outline")}}
+{{end}}
+
+{{define "alert-dialog-demo.alert-dialog-footer"}}
+{{template "april::alert-dialog-cancel" (dict "Slot" "Cancel")}}
+{{template "april::alert-dialog-action" (dict "Slot" "Continue")}}
+{{end}}
+
+{{define "alert-dialog-demo.content"}}
+{{template "april::alert-dialog-header" (dict
+    "Title" "Are you absolutely sure?"
+    "Description" "This action cannot be undone. This will permanently delete your account and remove your data from our servers.")}}
+{{template "april::alert-dialog-footer" (dict "Slot" (render "alert-dialog-demo.alert-dialog-footer" .))}}
+{{end}}

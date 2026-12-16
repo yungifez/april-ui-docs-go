@@ -1,0 +1,9 @@
+{{template "april::bubble-group" (dict
+    "Slot" (render "bubble-demo.bubble-group" .)
+    "Attrs" (dict "class" "max-w-lg"))}}
+
+{{define "bubble-demo.bubble-group"}}
+{{template "april::bubble" (dict "Slot" "Hey, are you free for a quick review?" "Variant" "secondary")}}
+{{template "april::bubble" (dict "Slot" "Yes. Send it over and I will take a look." "Align" "end" "Reactions" "👍")}}
+{{template "april::bubble" (dict "Slot" "The updated dashboard is ready for feedback." "Variant" "outline")}}
+{{end}}

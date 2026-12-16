@@ -1,0 +1,72 @@
+name: Docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: april-ui-docs-go
+      - uses: actions/checkout@v4
+        with:
+          repository: yungifez/april-ui-go
+          ref: ${{ vars.APRIL_UI_GO_REF || 'main' }}
+          path: april-ui-go
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: april-ui-docs-go/go.mod
+          cache-dependency-path: april-ui-docs-go/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+        continue-on-error: true
+      - run: npm ci && npm run build
+        working-directory: april-ui-go
+      - run: npm ci && npm run build
+        working-directory: april-ui-docs-go
+      - run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./...
+        working-directory: april-ui-docs-go
+      - run: |
+          cp .env.example .env
+          go run . key:generate
+          go run . serve --host 127.0.0.1 --port 8788 > /tmp/april-docs.log 2>&1 &
+          for attempt in $(seq 1 90); do
+            curl --fail --silent http://127.0.0.1:8788/ > /dev/null && break
+            sleep 1
+          done
+          npx playwright install --with-deps chromium
+          npm run test:browser -- --workers=1
+          npm run export:static
+        working-directory: april-ui-docs-go
+        env:
+          APP_DEBUG: 'false'
+          EXPORT_BASE: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: april-ui-docs-go/site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

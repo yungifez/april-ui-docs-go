@@ -1,0 +1,64 @@
+{{template "april::tabs" (dict
+    "Slot" (render "tabs-demo.tabs" .)
+    "DefaultValue" "account"
+    "List" (render "tabs-demo.list" .)
+    "ListAttrs" (dict "class" "w-full")
+    "Attrs" (dict "class" "w-[400px]"))}}
+
+{{define "tabs-demo.list"}}
+{{template "april::tabs-trigger" (dict "Slot" "Account" "Value" "account" "Attrs" (dict "class" "w-full"))}}
+{{template "april::tabs-trigger" (dict "Slot" "Password" "Value" "password" "Attrs" (dict "class" "w-full"))}}
+{{end}}
+
+{{define "tabs-demo.content"}}
+<div class="space-y-1">
+    {{template "april::label" (dict "Slot" "Name" "Attrs" (dict "for" "name"))}}
+    {{template "april::input" (dict "Attrs" (dict "id" "name" "value" "Pedro Duarte" "class" "w-full"))}}
+</div>
+<div class="space-y-1">
+    {{template "april::label" (dict "Slot" "Username" "Attrs" (dict "for" "username"))}}
+    {{template "april::input" (dict "Attrs" (dict "id" "username" "value" "@peduarte" "class" "w-full"))}}
+</div>
+{{end}}
+
+{{define "tabs-demo.footer"}}
+{{template "april::button" (dict "Slot" "Save changes")}}
+{{end}}
+
+{{define "tabs-demo.tabs-content"}}
+{{template "april::card" (dict
+    "Title" "Account"
+    "Description" "Make changes to your account here. Click save when you're done."
+    "Content" (render "tabs-demo.content" .)
+    "ContentAttrs" (dict "class" "space-y-2")
+    "Footer" (render "tabs-demo.footer" .))}}
+{{end}}
+
+{{define "tabs-demo.content-2"}}
+<div class="space-y-1">
+    {{template "april::label" (dict "Slot" "Current password" "Attrs" (dict "for" "current"))}}
+    {{template "april::input" (dict "Type" "password" "Attrs" (dict "id" "current" "class" "w-full"))}}
+</div>
+<div class="space-y-1">
+    {{template "april::label" (dict "Slot" "New password" "Attrs" (dict "for" "new"))}}
+    {{template "april::input" (dict "Type" "password" "Attrs" (dict "id" "new" "class" "w-full"))}}
+</div>
+{{end}}
+
+{{define "tabs-demo.footer-2"}}
+{{template "april::button" (dict "Slot" "Save password")}}
+{{end}}
+
+{{define "tabs-demo.tabs-content-2"}}
+{{template "april::card" (dict
+    "Title" "Password"
+    "Description" "Change your password here. After saving, you'll be logged out."
+    "Content" (render "tabs-demo.content-2" .)
+    "ContentAttrs" (dict "class" "space-y-2")
+    "Footer" (render "tabs-demo.footer-2" .))}}
+{{end}}
+
+{{define "tabs-demo.tabs"}}
+{{template "april::tabs-content" (dict "Slot" (render "tabs-demo.tabs-content" .) "Value" "account")}}
+{{template "april::tabs-content" (dict "Slot" (render "tabs-demo.tabs-content-2" .) "Value" "password")}}
+{{end}}

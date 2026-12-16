@@ -1,0 +1,39 @@
+{{template "april::breadcrumb" (dict "List" (render "breadcrumb-dropdown-demo.list" .))}}
+
+{{define "breadcrumb-dropdown-demo.breadcrumb-item"}}
+{{template "april::breadcrumb-link" (dict "Slot" "Home" "Attrs" (dict "href" "/"))}}
+{{end}}
+
+{{define "breadcrumb-dropdown-demo.trigger"}}
+<button class="bg-transparent cursor-pointer flex items-center gap-1">
+    Components
+    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"/>
+    </svg>
+</button>
+{{end}}
+
+{{define "breadcrumb-dropdown-demo.content"}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Documentation")}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Themes")}}
+{{template "april::dropdown-menu-item" (dict "Slot" "GitHub")}}
+{{end}}
+
+{{define "breadcrumb-dropdown-demo.breadcrumb-item-2"}}
+{{template "april::dropdown-menu" (dict
+    "Trigger" (render "breadcrumb-dropdown-demo.trigger" .)
+    "Content" (render "breadcrumb-dropdown-demo.content" .)
+    "ContentAttrs" (dict "align" "start"))}}
+{{end}}
+
+{{define "breadcrumb-dropdown-demo.breadcrumb-item-3"}}
+{{template "april::breadcrumb-page" (dict "Slot" "Breadcrumb")}}
+{{end}}
+
+{{define "breadcrumb-dropdown-demo.list"}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-dropdown-demo.breadcrumb-item" .))}}
+{{template "april::breadcrumb-separator" (dict "Separator" "/")}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-dropdown-demo.breadcrumb-item-2" .))}}
+{{template "april::breadcrumb-separator" (dict "Separator" "/")}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-dropdown-demo.breadcrumb-item-3" .))}}
+{{end}}

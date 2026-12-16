@@ -1,0 +1,136 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "editor-demo" "Preview" (render "previews.editor-demo" $))}}
+<p>Load <code>editor.js</code> before <code>april.js</code> with deferred script tags in the layout that renders the editor. Use <code>vendor_asset(&quot;april&quot;, &quot;editor.js&quot;)</code> and <code>vendor_asset(&quot;april&quot;, &quot;april.js&quot;)</code> for their URLs. See the <a href="/docs/0.1.0/installation">installation guide</a>. The editor bundle is optional so
+pages that do not use <code>april.editor()</code> do not load TipTap.</p>
+<h2>Usage</h2>
+<p>The editor stores HTML. Use <code>name</code> for native form submission. Use <code>attrs={&quot;x-model&quot;: &quot;content&quot;}</code> for an Alpine-controlled value. It dispatches <code>value-change</code> with the updated HTML; the existing <code>input</code> and <code>change</code> events remain available.</p>
+{{template "docs.code-block" "block-90"}}
+<p>The editor updates its model when the content changes. It accepts an HTML string through <code>value</code>.</p>
+<h2>Toolbar props</h2>
+<p>Use a prop for each toolbar control. A present prop enables the control. Set the prop to <code>false</code> to disable it.</p>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bold</code></td>
+<td><code>true</code></td>
+<td>Toggle bold text.</td>
+</tr>
+<tr>
+<td><code>italic</code></td>
+<td><code>true</code></td>
+<td>Toggle italic text.</td>
+</tr>
+<tr>
+<td><code>strike</code></td>
+<td><code>true</code></td>
+<td>Toggle struck text.</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td><code>true</code></td>
+<td>Toggle a level-two heading.</td>
+</tr>
+<tr>
+<td><code>bullet-list</code></td>
+<td><code>true</code></td>
+<td>Toggle a bullet list.</td>
+</tr>
+<tr>
+<td><code>ordered-list</code></td>
+<td><code>true</code></td>
+<td>Toggle a numbered list.</td>
+</tr>
+<tr>
+<td><code>blockquote</code></td>
+<td><code>true</code></td>
+<td>Toggle a blockquote.</td>
+</tr>
+<tr>
+<td><code>code-block</code></td>
+<td><code>true</code></td>
+<td>Toggle a code block.</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td><code>true</code></td>
+<td>Add or remove a link.</td>
+</tr>
+<tr>
+<td><code>horizontal-rule</code></td>
+<td><code>true</code></td>
+<td>Add a horizontal rule.</td>
+</tr>
+<tr>
+<td><code>undo</code></td>
+<td><code>true</code></td>
+<td>Undo the last change.</td>
+</tr>
+<tr>
+<td><code>redo</code></td>
+<td><code>true</code></td>
+<td>Redo the last undone change.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>buttons</code> when the toolbar comes from application data. The array accepts the same names in camel case or kebab case.</p>
+{{template "docs.code-block" "block-91"}}
+<p>When you use <code>buttons</code>, individual props can still override a control:</p>
+{{template "docs.code-block" "block-92"}}
+<h2>API reference</h2>
+<h3>Props</h3>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td><code>''</code></td>
+<td>Adds a hidden named input for form submission.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>string</code></td>
+<td><code>''</code></td>
+<td>Sets the initial HTML value.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>string</code></td>
+<td><code>Write something...</code></td>
+<td>Sets the content region placeholder data.</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td><code>array</code></td>
+<td><code>null</code></td>
+<td>Sets the toolbar controls.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Prevents editing and toolbar actions.</td>
+</tr>
+</tbody>
+</table>
+<p>The component exposes its HTML value through <code>x-modelable=&quot;value&quot;</code>.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

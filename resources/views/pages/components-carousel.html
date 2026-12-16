@@ -1,0 +1,11 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "carousel-demo" "Preview" (render "previews.carousel-demo" $))}}
+<p>Use <code>carousel-item</code> for each slide. The <code>Slot</code> field is a collection, so each repeated slide is a child component. The carousel supports horizontal and vertical orientation and can loop or stop at its bounds.</p>
+{{template "docs.code-block" "block-64"}}
+<p>Set <code>orientation=&quot;vertical&quot;</code> for a vertical carousel or use <code>:loop=&quot;false&quot;</code> to disable wrapping.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

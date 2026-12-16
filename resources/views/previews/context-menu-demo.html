@@ -1,0 +1,45 @@
+{{template "april::context-menu" (dict
+    "Trigger" (render "context-menu-demo.trigger" .)
+    "Content" (render "context-menu-demo.content" .)
+    "ContentAttrs" (dict "class" "w-48"))}}
+
+{{define "context-menu-demo.trigger"}}
+<div class="flex min-h-32 max-w-md items-center justify-center rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+    Right-click this area
+</div>
+{{end}}
+
+{{define "context-menu-demo.context-menu-item"}}
+<svg class="mr-2 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+</svg> Copy
+{{end}}
+
+{{define "context-menu-demo.context-menu-item-2"}}
+<svg class="mr-2 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+    <path d="m15 5 4 4"/>
+</svg> Rename
+{{end}}
+
+{{define "context-menu-demo.context-menu-item-3"}}
+<svg class="mr-2 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 11v6"/>
+    <path d="M14 11v6"/>
+    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+    <path d="M3 6h18"/>
+    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+</svg> Delete
+{{end}}
+
+{{define "context-menu-demo.content"}}
+{{template "april::context-menu-label" (dict "Slot" "Actions")}}
+{{template "april::context-menu-separator" (dict)}}
+{{template "april::context-menu-item" (dict "Slot" (render "context-menu-demo.context-menu-item" .))}}
+{{template "april::context-menu-item" (dict "Slot" (render "context-menu-demo.context-menu-item-2" .))}}
+{{template "april::context-menu-separator" (dict)}}
+{{template "april::context-menu-item" (dict
+    "Slot" (render "context-menu-demo.context-menu-item-3" .)
+    "Attrs" (dict "class" "text-destructive"))}}
+{{end}}

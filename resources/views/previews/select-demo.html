@@ -1,0 +1,9 @@
+{{template "april::select" (dict "Slot" (render "select-demo.select" .) "Attrs" (dict "class" "w-72"))}}
+
+{{define "select-demo.select"}}
+<option value="apple">Apple</option>
+<option value="banana">Banana</option>
+<option value="blueberry">Blueberry</option>
+<option value="grape">Grape</option>
+<option value="pineapple">Pineapple</option>
+{{end}}

@@ -1,0 +1,169 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "calendar-demo" "Preview" (render "previews.calendar-demo" $))}}
+{{template "april::alert" (dict "Description" (render "page.callout-1" $) "Attrs" (dict "class" "my-2"))}}
+<p>The calendar supports single, multiple, and range selection, keyboard navigation, month/year controls, and disabled-date matchers.</p>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>&quot;single&quot;</code> | <code>&quot;multiple&quot;</code> | <code>&quot;range&quot;</code></td>
+<td>Selection mode. Defaults to <code>single</code>.</td>
+</tr>
+<tr>
+<td><code>selected</code></td>
+<td><code>string</code> | <code>Date</code> | mode-specific array</td>
+<td>Initial selection.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>array</code></td>
+<td>Disabled-date matchers.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td><code>boolean</code></td>
+<td>Prevent clearing the current selection.</td>
+</tr>
+</tbody>
+</table>
+<h2>Common configurations</h2>
+<p>The default calendar keeps the original April UI appearance. These options add common shadcn calendar variants without requiring a different component.</p>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>captionLayout</code></td>
+<td><code>&quot;label&quot;</code> | <code>&quot;dropdown&quot;</code> | <code>&quot;dropdown-months&quot;</code> | <code>&quot;dropdown-years&quot;</code></td>
+<td>Text labels or native month/year selectors.</td>
+</tr>
+<tr>
+<td><code>showOutsideDays</code></td>
+<td><code>boolean</code></td>
+<td>Render days from adjacent months. Defaults to <code>true</code>.</td>
+</tr>
+<tr>
+<td><code>fixedWeeks</code></td>
+<td><code>boolean</code></td>
+<td>Keep six rows for a stable height. Defaults to <code>true</code>.</td>
+</tr>
+<tr>
+<td><code>showWeekNumber</code></td>
+<td><code>boolean</code></td>
+<td>Add ISO week numbers to the grid.</td>
+</tr>
+<tr>
+<td><code>numberOfMonths</code></td>
+<td><code>int</code></td>
+<td>Render up to twelve consecutive months.</td>
+</tr>
+<tr>
+<td><code>pagedNavigation</code></td>
+<td><code>boolean</code></td>
+<td>Move by the number of visible months.</td>
+</tr>
+<tr>
+<td><code>weekStartsOn</code></td>
+<td><code>0</code>–<code>6</code></td>
+<td>First weekday (<code>0</code> is Sunday).</td>
+</tr>
+<tr>
+<td><code>defaultMonth</code></td>
+<td><code>string</code> | <code>Date</code></td>
+<td>Month shown when no selection exists.</td>
+</tr>
+<tr>
+<td><code>fromMonth</code> / <code>startMonth</code></td>
+<td><code>string</code> | <code>Date</code></td>
+<td>Earliest navigable month.</td>
+</tr>
+<tr>
+<td><code>toMonth</code> / <code>endMonth</code></td>
+<td><code>string</code> | <code>Date</code></td>
+<td>Latest navigable month.</td>
+</tr>
+<tr>
+<td><code>fromYear</code> / <code>toYear</code></td>
+<td><code>int</code></td>
+<td>Bounds for the year dropdown.</td>
+</tr>
+<tr>
+<td><code>hideNavigation</code></td>
+<td><code>boolean</code></td>
+<td>Hide previous/next controls.</td>
+</tr>
+</tbody>
+</table>
+<p>The component dispatches <code>value-change</code> with <code>{ detail: { value } }</code>. The existing <code>change</code> and <code>select</code> events remain available:</p>
+{{template "docs.code-block" "block-45"}}
+<h3>Dropdown caption and week numbers</h3>
+{{template "docs.preview" (dict "Name" "calendar-options-demo" "Preview" (render "previews.calendar-options-demo" $))}}
+<h3>Multiple months</h3>
+{{template "docs.preview" (dict "Name" "calendar-multiple-months-demo" "Preview" (render "previews.calendar-multiple-months-demo" $))}}
+<h2>Selection modes</h2>
+<h3>Single mode</h3>
+<p>When <code>mode=&quot;single&quot;</code>, one day can be selected at a time. The <code>select</code> event's <code>$event.detail.value</code> contains a JavaScript <code>Date</code> or <code>null</code>.</p>
+{{template "docs.preview" (dict "Name" "calendar-single-demo" "Preview" (render "previews.calendar-single-demo" $))}}
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@select</code></td>
+<td><code>Alpine event listener</code></td>
+<td>Runs when the selected day changes.</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td><code>boolean</code></td>
+<td>Ensures a selected day cannot be cleared.</td>
+</tr>
+</tbody>
+</table>
+<h3>Multiple mode</h3>
+<p>When <code>mode=&quot;multiple&quot;</code>, users can select several days. The event value is an array of JavaScript <code>Date</code> objects.</p>
+{{template "docs.preview" (dict "Name" "calendar-multiple-demo" "Preview" (render "previews.calendar-multiple-demo" $))}}
+<p>Use <code>max</code> to limit the number of selected days.</p>
+{{template "docs.code-block" "block-46"}}
+{{template "docs.preview" (dict "Name" "calendar-multiple-max-demo" "Preview" (render "previews.calendar-multiple-max-demo" $))}}
+<h3>Range mode</h3>
+<p>When <code>mode=&quot;range&quot;</code>, the event value is an object with <code>from</code> and <code>to</code> JavaScript <code>Date</code> values. <code>min</code> and <code>max</code> limit the number of days between the endpoints.</p>
+{{template "docs.preview" (dict "Name" "calendar-range-demo" "Preview" (render "previews.calendar-range-demo" $))}}
+<p>Use <code>min</code> and <code>max</code> to constrain the length of the selected range:</p>
+{{template "docs.code-block" "block-47"}}
+{{template "docs.preview" (dict "Name" "calendar-range-max-min-demo" "Preview" (render "previews.calendar-range-max-min-demo" $))}}
+<h2>Disabling dates</h2>
+<p>Pass an array of matcher objects to <code>disabled</code>. A <code>dates</code> matcher disables exact dates, <code>before</code>/<code>after</code> disables a range (the boundary itself remains enabled), and <code>dayOfWeek</code> accepts a number or an array from <code>0</code> (Sunday) to <code>6</code> (Saturday).</p>
+<p>Laravel serializes <code>now()</code> on the server. April converts ISO timestamps to the visitor's local calendar date in the browser, so a date-only rule such as <code>now()</code> follows the user's local day. If your application stores a timezone per user, apply it before building the value, for example <code>now()-&gt;setTimezone($user-&gt;timezone)</code>.</p>
+{{template "docs.preview" (dict "Name" "calendar-disabled-dates-demo" "Preview" (render "previews.calendar-disabled-dates-demo" $))}}
+{{template "docs.preview" (dict "Name" "calendar-disabled-range-demo" "Preview" (render "previews.calendar-disabled-range-demo" $))}}
+{{template "docs.preview" (dict "Name" "calendar-disabled-day-of-week-demo" "Preview" (render "previews.calendar-disabled-day-of-week-demo" $))}}
+{{template "docs.preview" (dict "Name" "calendar-disabled-multiple-demo" "Preview" (render "previews.calendar-disabled-multiple-demo" $))}}
+<p>The same matcher types can be used independently:</p>
+{{template "docs.code-block" "block-48"}}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}
+
+{{define "page.callout-1"}}<p>This calendar was inspired by the <strong><a href="https://react-day-picker.js.org/">React DayPicker</a></strong> and follows the same composable conventions as <a href="https://ui.shadcn.com/docs/components/calendar">shadcn/ui's calendar</a>.</p>
+{{end}}

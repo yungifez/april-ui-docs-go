@@ -1,0 +1,36 @@
+{{- $activity := list
+    (dict "month" "Jan" "desktop" 186 "mobile" 80)
+    (dict "month" "Feb" "desktop" 305 "mobile" 200)
+    (dict "month" "Mar" "desktop" 237 "mobile" 120)
+    (dict "month" "Apr" "desktop" 73 "mobile" 190)
+    (dict "month" "May" "desktop" 209 "mobile" 130)
+    (dict "month" "Jun" "desktop" 214 "mobile" 140)}}
+{{- $config := dict
+    "desktop" (dict "label" "Desktop" "color" "var(--chart-1)")
+    "mobile" (dict "label" "Mobile" "color" "var(--chart-2)")}}
+<div class="grid gap-6 lg:grid-cols-2">
+    {{template "april::chart" (dict
+        "Label" "Monthly visitors"
+        "Data" $activity
+        "Config" $config
+        "XKey" "month"
+        "Header" (render "chart-demo.header" .))}}
+    {{template "april::chart" (dict
+        "Label" "Visitor trend"
+        "Data" $activity
+        "Config" $config
+        "XKey" "month"
+        "Type" "area"
+        "Header" (render "chart-demo.header-2" .)
+        "Attrs" (dict "class" "bg-muted/30"))}}
+</div>
+
+{{define "chart-demo.header"}}
+<h3 class="font-semibold">Monthly visitors</h3>
+<p class="text-sm text-muted-foreground">Desktop and mobile visitors for the last six months.</p>
+{{end}}
+
+{{define "chart-demo.header-2"}}
+<h3 class="font-semibold">Visitor trend</h3>
+<p class="text-sm text-muted-foreground">The same data, displayed as an area chart.</p>
+{{end}}

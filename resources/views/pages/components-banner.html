@@ -1,0 +1,11 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "banner-demo" "Preview" (render "previews.banner-demo" $))}}
+<p>The banner is hidden on first render, then displays after <code>display-after</code> milliseconds. Use the <code>body</code> slot for the message and add <code>dismissable</code> when the user should be able to close it.</p>
+{{template "docs.code-block" "block-21"}}
+<p>Set <code>position=&quot;bottom&quot;</code> to anchor the banner to the bottom of the viewport. Set <code>position=&quot;none&quot;</code> when the banner belongs inside a contained layout.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

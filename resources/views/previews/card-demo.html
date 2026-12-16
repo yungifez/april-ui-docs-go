@@ -1,0 +1,37 @@
+{{template "april::card" (dict
+    "Title" "Create project"
+    "TitleAttrs" (dict "class" "mt-0")
+    "Description" "Deploy your new project in one-click."
+    "Content" (render "card-demo.content" .)
+    "Footer" (render "card-demo.footer" .)
+    "FooterAttrs" (dict "class" "flex justify-between")
+    "Attrs" (dict "class" "md:w-[350px]"))}}
+
+{{define "card-demo.select"}}
+<option>April UI</option>
+<option>Filament PHP</option>
+<option>Mary UI</option>
+<option>Pines UI</option>
+{{end}}
+
+{{define "card-demo.content"}}
+<form>
+    <div class="grid w-full items-center gap-4">
+        <div class="flex flex-col space-y-1.5">
+            {{template "april::label" (dict "Slot" "Name" "Attrs" (dict "for" "name"))}}
+            {{template "april::input" (dict "Attrs" (dict "id" "name" "label" "Name" "placeholder" "Name of your project"))}}
+        </div>
+        <div class="flex flex-col space-y-1.5">
+            {{template "april::label" (dict "Slot" "Library" "Attrs" (dict "for" "library"))}}
+            {{template "april::select" (dict
+                "Slot" (render "card-demo.select" .)
+                "Attrs" (dict "id" "library" "label" "Library"))}}
+        </div>
+    </div>
+</form>
+{{end}}
+
+{{define "card-demo.footer"}}
+{{template "april::button" (dict "Slot" "Cancel" "Variant" "outline")}}
+{{template "april::button" (dict "Slot" "Deploy")}}
+{{end}}

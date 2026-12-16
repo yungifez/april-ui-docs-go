@@ -1,0 +1,16 @@
+{{template "april::accordion" (dict
+    "Slot" (render "accordion-multiple-demo.accordion" .)
+    "Type" "multiple"
+    "Attrs" (dict "class" "w-full md:w-[70%]"))}}
+
+{{define "accordion-multiple-demo.accordion"}}
+{{template "april::accordion-item" (dict
+    "Trigger" "What is April UI"
+    "Content" "April UI is a set of styled laravel blade components that takes inspiration from shadCN.")}}
+{{template "april::accordion-item" (dict
+    "Trigger" "What Technology is it built with?"
+    "Content" "It is built using Laravel blade, tailwind CSS, and alpine JS.")}}
+{{template "april::accordion-item" (dict
+    "Trigger" "Did any other library inspire this project?"
+    "Content" "Yes. A lot of code was borrowed from Pines UI, and some ideas were gotten from Mary UI.")}}
+{{end}}

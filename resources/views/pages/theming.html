@@ -1,0 +1,55 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2>How Theming works</h2>
+<p>For now, theming works only using CSS variables, as shown below</p>
+{{template "docs.code-block" "block-176"}}
+<hr>
+<h3>Convention</h3>
+<p>We use a simple <code>background</code> and <code>foreground</code> convention for colors. The <code>background</code> variable is used for the background color of the component and the <code>foreground</code> variable is used for the text color.</p>
+{{template "april::alert" (dict "Description" (render "page.callout-1" $) "Attrs" (dict "class" "my-2"))}}
+<p>April UI ships with a moss and warm clay palette by default. The default light theme uses soft green surfaces, while the dark theme uses layered forest tones. You can replace any semantic token in your application's CSS after importing April UI.</p>
+<p>Given the following CSS variables:</p>
+{{template "docs.code-block" "block-177"}}
+<p>The <code>background</code> color of the following component will be <code>hsl(var(--primary))</code> and the <code>foreground</code> color will be <code>hsl(var(--primary-foreground))</code>.</p>
+{{template "docs.code-block" "block-178"}}
+{{template "april::alert" (dict "Description" (render "page.callout-2" $) "Attrs" (dict "class" "my-2"))}}
+<h3>List of variables</h3>
+<p>Here's the list of variables available for customization:</p>
+<Steps>
+{{template "docs.code-block" "block-179"}}
+{{template "docs.code-block" "block-180"}}
+{{template "docs.code-block" "block-181"}}
+{{template "docs.code-block" "block-182"}}
+{{template "docs.code-block" "block-183"}}
+{{template "docs.code-block" "block-184"}}
+{{template "docs.code-block" "block-185"}}
+{{template "docs.code-block" "block-186"}}
+{{template "docs.code-block" "block-187"}}
+{{template "docs.code-block" "block-188"}}
+{{template "docs.code-block" "block-189"}}
+{{template "docs.code-block" "block-190"}}
+{{template "docs.code-block" "block-191"}}
+{{template "docs.code-block" "block-192"}}
+</Steps>
+<h3>Adding new colors</h3>
+<p>To add new colors, define the channels and then map them in your <code>@theme</code> block. Both live in your CSS file.</p>
+{{template "docs.code-block" "block-193"}}
+<h3>Other color formats</h3>
+<p>ShadCN recommends using <a href="https://www.smashingmagazine.com/2021/07/hsl-colors-css/">HSL colors</a> for theming but you can also use other color formats if you prefer.</p>
+<p>See the <a href="https://tailwindcss.com/docs/customizing-colors#using-css-variables">Tailwind CSS documentation</a> for more information on using <code>rgb</code>, <code>rgba</code> or <code>hsl</code> colors.</p>
+<h2>Component overrides</h2>
+<p>Use semantic tokens first. If a component needs a product-specific change, copy its template from the package’s <code>resources/views</code> directory into your application’s <code>resources/views/vendor/april</code> directory, then edit that copy:</p>
+{{template "docs.code-block" "block-194"}}
+<p>April components also expose <code>data-slot</code> attributes on their internal elements. Use these selectors for small visual
+adjustments without replacing a component:</p>
+{{template "docs.code-block" "block-195"}}
+<p>The package merges component classes with passed classes. <code>tailwind-merge-go</code> resolves conflicting Tailwind utilities. Custom PHP <code>tailwind_merge</code> configuration is not available.</p>
+
+{{end}}
+
+{{define "page.callout-1"}}<p>The <code>background</code> suffix is omitted when the variable is used for the background color of the component.</p>
+{{end}}
+
+{{define "page.callout-2"}}<p><strong>CSS variables must be defined without color space function</strong>. See the <a href="https://tailwindcss.com/docs/customizing-colors#using-css-variables">Tailwind CSS documentation</a> for more information.</p>
+{{end}}

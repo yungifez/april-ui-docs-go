@@ -1,0 +1,15 @@
+{{- $items := list
+    (dict "title" "What is April UI" "content" "April UI is a set of styled Laravel Go components that takes inspiration from shadcn/ui.")
+    (dict "title" "What technology is it built with?" "content" "It is built using Laravel Go, html/template, Tailwind CSS, and Alpine.js.")
+    (dict "title" "Did any other library inspire this project?" "content" "Yes. A lot of code was borrowed from Pines UI, and some ideas were inspired by Mary UI.")}}
+{{template "april::accordion" (dict
+    "Type" "single"
+    "Collapsible" true
+    "Slot" (render "accordion-demo.items" $items)
+    "Attrs" (dict "class" "w-full md:w-[70%]"))}}
+
+{{define "accordion-demo.items"}}
+{{range .}}
+    {{template "april::accordion-item" (dict "Trigger" .title "Slot" .content)}}
+{{end}}
+{{end}}

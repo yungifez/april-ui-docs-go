@@ -1,0 +1,42 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "alert-demo" "Preview" (render "previews.alert-demo" $))}}
+<h2>Destructive</h2>
+{{template "docs.preview" (dict "Name" "alert-destructive-demo" "Preview" (render "previews.alert-destructive-demo" $))}}
+<h2>Dismissable alert</h2>
+<p>The <code>alert</code> component supports being dismissed (ie the alert can be hidden when the close button is pressed).</p>
+{{template "docs.preview" (dict "Name" "alert-dismiss-demo" "Preview" (render "previews.alert-dismiss-demo" $))}}
+<h2>Dismiss On Timeout</h2>
+<p>Additionally, an alert can be dismissed after a timeout</p>
+{{template "docs.preview" (dict "Name" "alert-dismiss-on-timeout-demo" "Preview" (render "previews.alert-dismiss-on-timeout-demo" $))}}
+<p>You could also decide to start the timeout on intersect</p>
+{{template "docs.preview" (dict "Name" "alert-dismiss-on-intersect-timeout-demo" "Preview" (render "previews.alert-dismiss-on-intersect-timeout-demo" $))}}
+<h2>Heading level</h2>
+<p>The title renders as an <code>h2</code>, one level under the page heading. A reader who
+moves by heading needs the levels to step down one at a time. Set <code>level</code> when
+the alert sits inside a section that already holds a heading.</p>
+{{template "docs.code-block" "block-5"}}
+<h3>Props</h3>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level</code></td>
+<td><code>integer</code></td>
+<td><code>2</code></td>
+<td>The heading level the title renders as. Accepts 1 to 6.</td>
+</tr>
+</tbody>
+</table>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

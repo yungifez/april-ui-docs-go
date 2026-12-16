@@ -1,0 +1,11 @@
+{{template "april::tooltip" (dict
+    "Trigger" (render "tooltip-demo.trigger" .)
+    "Content" (render "tooltip-demo.content" .))}}
+
+{{define "tooltip-demo.trigger"}}
+{{template "april::button" (dict "Slot" "Hover" "Variant" "outline")}}
+{{end}}
+
+{{define "tooltip-demo.content"}}
+<p>Add to library</p>
+{{end}}
