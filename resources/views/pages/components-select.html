@@ -1,0 +1,28 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "select-demo" "Preview" (render "previews.select-demo" $))}}
+<p>Use <code>x-model</code> for the selected value. The component dispatches <code>value-change</code> with <code>{ detail: { value } }</code> when the selection changes. The legacy <code>change</code> event remains available. The optional <code>trigger</code> argument customizes the trigger content and its attributes; the default trigger remains available when the slot is omitted.</p>
+<p>Use <code>attrs={&quot;x-model&quot;: &quot;selectedValue&quot;}</code> inside an Alpine component to bind its state. Livewire is not supported in this port.</p>
+<p>For a single select, an empty bound value defaults to the first enabled option. This keeps the submitted field populated without requiring the user to open the picker first.</p>
+<h2>Multiple Select</h2>
+<p>The component also supports multiple select</p>
+{{template "docs.preview" (dict "Name" "select-multiple-demo" "Preview" (render "previews.select-multiple-demo" $))}}
+<h2>Options</h2>
+<p>You can write plain <code>option</code> tags, as above. You can also use the <code>select-option</code> component, which gives you
+<code>value</code>, <code>selected</code> and <code>disabled</code> as attributes.</p>
+{{template "docs.preview" (dict "Name" "select-option-demo" "Preview" (render "previews.select-option-demo" $))}}
+<h2>Native Select</h2>
+<p>You can optionally use the native brwoser select</p>
+{{template "docs.preview" (dict "Name" "native-select-demo" "Preview" (render "previews.native-select-demo" $))}}
+<h2>Accessibility</h2>
+<p>The trigger carries <code>role=&quot;combobox&quot;</code> with <code>aria-haspopup=&quot;listbox&quot;</code>, so a
+screen reader announces a select rather than a button. It reports its state
+through <code>aria-expanded</code> and names its list through <code>aria-controls</code>. The list
+carries <code>role=&quot;listbox&quot;</code>, points back at the trigger with <code>aria-labelledby</code>,
+and reports <code>aria-multiselectable</code> when <code>multiple</code> is set. Each option carries
+<code>role=&quot;option&quot;</code> with <code>aria-selected</code> and <code>aria-disabled</code>.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

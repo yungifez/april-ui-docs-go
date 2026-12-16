@@ -1,0 +1,16 @@
+{
+  "name": "april-ui-docs-go",
+  "private": true,
+  "scripts": {
+    "test:browser": "playwright test",
+    "build": "node scripts/build-content.mjs && tailwindcss -i resources/app.css -o public/examples.css --minify",
+    "export:static": "node scripts/export-static.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@tailwindcss/cli": "^4.3.0",
+    "markdown-it": "15.0.3",
+    "shiki": "^1.24.4",
+    "tailwindcss": "^4.3.0"
+  }
+}

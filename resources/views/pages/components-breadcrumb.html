@@ -1,0 +1,17 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "breadcrumb-demo" "Preview" (render "previews.breadcrumb-demo" $))}}
+<h2>Custom Separator</h2>
+<p>You can use a custom item as <code>separator</code> for <code>breadcrumb-separator</code>.</p>
+{{template "docs.preview" (dict "Name" "breadcrumb-custom-separator-demo" "Preview" (render "previews.breadcrumb-custom-separator-demo" $))}}
+<h2>Dropdown</h2>
+<p>You can compose <code>breadcrumb-item</code> with a <code>dropdown-menu</code> to create a dropdown in the breadcrumb.</p>
+{{template "docs.preview" (dict "Name" "breadcrumb-dropdown-demo" "Preview" (render "previews.breadcrumb-dropdown-demo" $))}}
+<h2>Collapsed</h2>
+<p>We provide a <code>breadcrumb-elipsis</code> component to show a collapsed state when the breadcrumb is too long.</p>
+{{template "docs.preview" (dict "Name" "breadcrumb-collapsed-demo" "Preview" (render "previews.breadcrumb-collapsed-demo" $))}}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

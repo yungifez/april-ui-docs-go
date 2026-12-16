@@ -1,0 +1,5 @@
+{{- $steps := list
+    (dict "value" 1 "label" "Account" "description" "Create your account")
+    (dict "value" 2 "label" "Profile" "description" "Add your details")
+    (dict "value" 3 "label" "Review" "description" "Confirm your choices")}}
+{{template "april::steps" (dict "Items" $steps "Current" "2")}}

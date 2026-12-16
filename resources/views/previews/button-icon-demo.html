@@ -1,0 +1,11 @@
+{{template "april::button" (dict
+    "Slot" (render "button-icon-demo.button" .)
+    "Size" "icon"
+    "Variant" "outline"
+    "Attrs" (dict "class" "justify-center"))}}
+
+{{define "button-icon-demo.button"}}
+<svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m9 18 6-6-6-6"/>
+</svg>
+{{end}}

@@ -1,0 +1,32 @@
+{{template "april::sheet" (dict
+    "Trigger" (render "sheet-demo.trigger" .)
+    "Content" (render "sheet-demo.content" .)
+    "ContentAttrs" (dict "class" "sm:max-w-[425px]")
+    "Attrs" (dict "dismissable" true))}}
+
+{{define "sheet-demo.trigger"}}
+{{template "april::button" (dict "Slot" "Edit Profile" "Variant" "outline")}}
+{{end}}
+
+{{define "sheet-demo.sheet-footer"}}
+{{template "april::button" (dict "Slot" "Save changes" "Attrs" (dict "class" "justify-center"))}}
+{{end}}
+
+{{define "sheet-demo.content"}}
+{{template "april::sheet-header" (dict
+    "Title" "Edit profile"
+    "Description" "Make changes to your profile here. Click save when you're done.")}}
+<div class="grid gap-4 py-4">
+    <div class="grid grid-cols-4 items-center gap-4">
+        {{template "april::label" (dict "Slot" "Name" "Attrs" (dict "for" "name-1" "class" "text-right"))}}
+        {{template "april::input" (dict "Attrs" (dict "id" "name-1" "value" "Pedro Duarte" "class" "col-span-3"))}}
+    </div>
+    <div class="grid grid-cols-4 items-center gap-4">
+        {{template "april::label" (dict
+            "Slot" "Username"
+            "Attrs" (dict "class" "text-right" "for" "username-1" "class" "text-right"))}}
+        {{template "april::input" (dict "Attrs" (dict "class" "col-span-3" "id" "username-1" "value" "@peduarte"))}}
+    </div>
+</div>
+{{template "april::sheet-footer" (dict "Slot" (render "sheet-demo.sheet-footer" .))}}
+{{end}}

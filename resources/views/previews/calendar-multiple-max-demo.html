@@ -1,0 +1,8 @@
+<div x-data="{ value: [] }" @value-change="value = $event.detail.value" class="flex max-w-72 flex-col items-center">
+    {{template "april::calendar" (dict
+        "Mode" "multiple"
+        "Max" "5"
+        "Selected" (list (index .Dates "0") (index .Dates "2") (index .Dates "14"))
+        "Attrs" (dict "class" "rounded-md border"))}}
+    <p x-text="'Selected dates are '+value.toString()" class="my-2 wrap-break-word"></p>
+</div>

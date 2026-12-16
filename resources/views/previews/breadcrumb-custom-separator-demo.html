@@ -1,0 +1,23 @@
+{{template "april::breadcrumb" (dict "List" (render "breadcrumb-custom-separator-demo.list" .))}}
+
+{{define "breadcrumb-custom-separator-demo.breadcrumb-item"}}
+{{template "april::breadcrumb-link" (dict "Slot" "Home" "Attrs" (dict "href" "/"))}}
+{{end}}
+
+{{define "breadcrumb-custom-separator-demo.breadcrumb-item-2"}}
+{{template "april::breadcrumb-link" (dict
+    "Slot" "Components"
+    "Attrs" (dict "href" "/docs/0.1.0/components/accordion"))}}
+{{end}}
+
+{{define "breadcrumb-custom-separator-demo.breadcrumb-item-3"}}
+{{template "april::breadcrumb-page" (dict "Slot" "Breadcrumb")}}
+{{end}}
+
+{{define "breadcrumb-custom-separator-demo.list"}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-custom-separator-demo.breadcrumb-item" .))}}
+{{template "april::breadcrumb-separator" (dict "Separator" "/")}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-custom-separator-demo.breadcrumb-item-2" .))}}
+{{template "april::breadcrumb-separator" (dict "Separator" "/")}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-custom-separator-demo.breadcrumb-item-3" .))}}
+{{end}}

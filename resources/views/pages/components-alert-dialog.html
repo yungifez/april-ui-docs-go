@@ -1,0 +1,11 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "alert-dialog-demo" "Preview" (render "previews.alert-dialog-demo" $))}}
+<p>Use an alert dialog for destructive or consequential actions. The dialog stays open until the user chooses an action.</p>
+{{template "docs.code-block" "block-3"}}
+<p>The <code>trigger</code>, <code>content</code>, <code>title</code>, and <code>description</code> regions are content arguments. The footer uses <code>Slot</code> because it can contain multiple actions.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

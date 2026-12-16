@@ -1,0 +1,16 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "date-picker-demo" "Preview" (render "previews.date-picker-demo" $))}}
+<p>The date picker is built using the <code>calendar</code> component. Use <code>mode</code>, <code>required</code>, and <code>value</code> to configure it. Use <code>name</code>, <code>from-name</code>, and <code>to-name</code> for form field names. Other attributes are applied to the date-picker root and are not duplicated on its hidden inputs.</p>
+<p>The calendar stays in the component flow by default. Use <code>x-teleport=&quot;body&quot;</code> when it must escape an overflow or
+stacking context.</p>
+{{template "april::alert" (dict "Description" (render "page.callout-1" $) "Attrs" (dict "class" "my-2"))}}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}
+
+{{define "page.callout-1"}}<p>When in <code>range</code> mode, the names of the <code>from</code>/<code>to</code> hidden inputs are made by concatenating the name attribute with <code>['from']</code>/<code>['to']</code>. For example, if the name is <code>example</code>, the input names are <code>example['from']</code> and <code>example['to']</code>.</p>
+<p>You can override the default names of the <code>from</code>, and 'to' attribute by including the <code>from-name</code> and <code>to-name</code> respectively</p>
+{{end}}

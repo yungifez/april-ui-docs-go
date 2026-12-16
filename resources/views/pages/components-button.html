@@ -1,0 +1,53 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "button-demo" "Preview" (render "previews.button-demo" $))}}
+<h2>Button Link</h2>
+<p>The examples below also work with the button link component, which just uses an <code>a</code> tag under the hood</p>
+{{template "docs.preview" (dict "Name" "button-link-component-demo" "Preview" (render "previews.button-link-component-demo" $))}}
+<h2>Variant examples</h2>
+<p>The button component comes in multiple variants</p>
+<h3>Default</h3>
+{{template "docs.preview" (dict "Name" "button-demo" "Preview" (render "previews.button-demo" $))}}
+<hr>
+<h3>Secondary</h3>
+{{template "docs.preview" (dict "Name" "button-secondary-demo" "Preview" (render "previews.button-secondary-demo" $))}}
+<hr>
+<h3>Destructive</h3>
+{{template "docs.preview" (dict "Name" "button-destructive-demo" "Preview" (render "previews.button-destructive-demo" $))}}
+<hr>
+<h3>Outline</h3>
+{{template "docs.preview" (dict "Name" "button-outline-demo" "Preview" (render "previews.button-outline-demo" $))}}
+<hr>
+<h3>Ghost</h3>
+{{template "docs.preview" (dict "Name" "button-ghost-demo" "Preview" (render "previews.button-ghost-demo" $))}}
+<hr>
+<h3>Link</h3>
+{{template "docs.preview" (dict "Name" "button-link-demo" "Preview" (render "previews.button-link-demo" $))}}
+<p>You can also use the none variant and style the button yourself</p>
+<h2>Size examples</h2>
+<p>The button component comes in multiple sizes</p>
+{{template "april::alert" (dict "Description" (render "page.callout-1" $) "Attrs" (dict "class" "my-2"))}}
+<hr>
+<h3>Default</h3>
+{{template "docs.preview" (dict "Name" "button-demo" "Preview" (render "previews.button-demo" $))}}
+<hr>
+<h3>Icon</h3>
+{{template "docs.preview" (dict "Name" "button-icon-demo" "Preview" (render "previews.button-icon-demo" $))}}
+<hr>
+<h3>Small</h3>
+{{template "docs.preview" (dict "Name" "button-small-demo" "Preview" (render "previews.button-small-demo" $))}}
+<hr>
+<h3>Large</h3>
+{{template "docs.preview" (dict "Name" "button-large-demo" "Preview" (render "previews.button-large-demo" $))}}
+<h2>Overriding styles</h2>
+<p>A class you pass replaces the class it conflicts with, rather than sitting next to it. <code>size=&quot;icon&quot; class=&quot;h-7 w-7&quot;</code>
+gives you a 7 by 7 button, not a fight between two heights.</p>
+{{template "docs.code-block" "block-31"}}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}
+
+{{define "page.callout-1"}}<p>These examples use Blade Lucide icons.</p>
+{{end}}

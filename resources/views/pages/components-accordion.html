@@ -1,0 +1,12 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "accordion-demo" "Preview" (render "previews.accordion-demo" $))}}
+<p>When <code>type</code> attribute is set to <code>single</code>, the collapsible attribute allows the currently opened accordion item to be closed</p>
+<p>When the <code>type</code> attribute is set to multiple, multiple items can be opened at once.</p>
+{{template "docs.preview" (dict "Name" "accordion-multiple-demo" "Preview" (render "previews.accordion-multiple-demo" $))}}
+<p>The component dispatches a <code>value-change</code> event with the current active value in <code>$event.detail.value</code>, which is an array when type is multiple and a string when type is single. The legacy <code>valueChange</code> event is also dispatched. The value of an accordion item is <code>accordion-item-{index}</code>.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

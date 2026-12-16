@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@import "../../april-ui-go/resources/theme.css";
+
+@keyframes april-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(0.2deg);
+    }
+}
+
+@keyframes april-grid-drift {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 42px 42px;
+    }
+}
+
+html[data-april-font="serif"] body {
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+html[data-april-font="mono"] body {
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+}
+
+html[data-april-density="compact"] [data-slot="card-header"],
+html[data-april-density="compact"] [data-slot="card-content"],
+html[data-april-density="compact"] [data-slot="card-footer"] {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+/* The docs previews ship with the package. Tailwind skips vendor by default,
+   so point it at them or the preview classes never get generated. */
+
+
+
+
+/* April's default palette: grey-mixed moss surfaces, a deeper brown accent,
+   and a layered forest green workspace in dark mode. */
+:root:not([data-april-theme]) {
+    --background: 105 20% 93%;
+    --foreground: 145 18% 13%;
+    --card: 95 14% 97%;
+    --card-foreground: 145 18% 13%;
+    --popover: 95 14% 98%;
+    --popover-foreground: 145 18% 13%;
+    --primary: 28 38% 74%;
+    --primary-text: 28 38% 16%;
+    --primary-foreground: 35 25% 12%;
+    --secondary: 100 15% 87%;
+    --secondary-foreground: 145 18% 13%;
+    --muted: 100 15% 87%;
+    --muted-foreground: 145 8% 36%;
+    --accent: 30 20% 86%;
+    --accent-foreground: 145 18% 13%;
+    --border: 100 10% 79%;
+    --input: 100 10% 79%;
+    --ring: 28 38% 74%;
+    --sidebar-background: 100 16% 89%;
+    --sidebar-foreground: 145 18% 13%;
+    --sidebar-primary: 28 38% 74%;
+    --sidebar-primary-foreground: 35 25% 12%;
+    --sidebar-accent: 100 15% 84%;
+    --sidebar-accent-foreground: 145 18% 13%;
+    --sidebar-border: 100 10% 79%;
+    --sidebar-ring: 28 38% 74%;
+    --chart-1: hsl(28 50% 22%);
+    --chart-2: hsl(145 20% 23%);
+    --chart-3: hsl(84 18% 38%);
+    --chart-4: hsl(102 14% 50%);
+    --chart-5: hsl(38 32% 55%);
+}
+
+html.dark:not([data-april-theme]) {
+    --background: 145 20% 6%;
+    --foreground: 45 28% 92%;
+    --card: 145 15% 9%;
+    --card-foreground: 45 28% 92%;
+    --popover: 145 15% 9%;
+    --popover-foreground: 45 28% 92%;
+    --primary: 28 50% 22%;
+    --primary-text: 28 50% 64%;
+    --primary-foreground: 45 28% 92%;
+    --secondary: 145 12% 14%;
+    --secondary-foreground: 45 28% 92%;
+    --muted: 145 12% 14%;
+    --muted-foreground: 90 9% 64%;
+    --accent: 30 20% 15%;
+    --accent-foreground: 45 28% 92%;
+    --border: 145 10% 17%;
+    --input: 145 10% 17%;
+    --ring: 28 50% 22%;
+    --sidebar-background: 145 22% 4%;
+    --sidebar-foreground: 45 28% 92%;
+    --sidebar-primary: 28 50% 22%;
+    --sidebar-primary-foreground: 45 28% 92%;
+    --sidebar-accent: 145 12% 14%;
+    --sidebar-accent-foreground: 45 28% 92%;
+    --sidebar-border: 145 10% 15%;
+    --sidebar-ring: 28 50% 22%;
+    --chart-1: hsl(28 50% 22%);
+    --chart-2: hsl(145 22% 43%);
+    --chart-3: hsl(84 22% 52%);
+    --chart-4: hsl(102 18% 61%);
+    --chart-5: hsl(38 38% 65%);
+}
+
+@utility marketing-grid {
+    background-image: linear-gradient(to right, color-mix(in oklab, hsl(var(--border)) 55%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, hsl(var(--border)) 55%, transparent) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black 0%, black 45%, transparent 100%);
+    animation: april-grid-drift 31s linear infinite;
+}
+
+@layer components {
+    .primary-text {
+        color: hsl(var(--primary-text));
+    }
+
+    .april-reveal {
+        transition:
+            opacity 910ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 910ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--april-delay, 0ms);
+    }
+
+    .js .april-reveal {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    .js .april-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* The landing section should be settled on first paint. */
+    .js section:first-of-type .april-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .april-lift {
+        transition:
+            transform 455ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 455ms ease,
+            border-color 455ms ease;
+    }
+
+    .april-lift:hover {
+        transform: translateY(-4px);
+    }
+
+    .april-hero-frame {
+        animation: april-float 12s ease-in-out infinite;
+    }
+}
+
+@layer utilities {
+    /* The dark brown action color is too dark for copy on forest surfaces. */
+    .dark .text-primary,
+    .dark .hover\:text-primary:hover {
+        color: hsl(var(--primary-text));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marketing-grid,
+    .april-hero-frame {
+        animation: none;
+    }
+
+    .april-reveal,
+    .april-lift,
+    .js .april-reveal,
+    .april-hero-frame {
+        transform: none;
+    }
+}
+
+@utility component-preview {
+    /* Keep preview overflow horizontal-only. Code panes are the place where
+       long content should scroll vertically. */
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+
+    &::-webkit-scrollbar,
+    & *::-webkit-scrollbar {
+        width: 7px;
+        height: 4px;
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-corner,
+    & *::-webkit-scrollbar-corner {
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb,
+    & *::-webkit-scrollbar-thumb {
+        background-color: hsl(var(--muted));
+        border-radius: 0.25rem;
+    }
+
+    & * {
+        scrollbar-width: thin;
+        scrollbar-color: hsl(var(--muted)) transparent;
+    }
+
+    /* Keep fixed panels inside component previews instead of the browser viewport. */
+    & [data-slot="sidebar-wrapper"] {
+        transform: translateZ(0);
+        min-height: 620px;
+    }
+
+    & [data-slot="sidebar-wrapper"] [data-slot="sidebar-container"] {
+        height: 100%;
+    }
+
+}
+
+@layer components {
+    .code-block {
+        @apply min-w-0 overflow-hidden;
+    }
+
+    .code-block > pre {
+        @apply m-0 h-full min-h-0 overflow-hidden;
+    }
+
+    .code-block {
+        @apply box-border w-fit rounded-lg border border-border bg-card p-4 pt-8 text-card-foreground;
+    }
+
+    code.torchlight {
+        @apply flex min-h-0 h-full min-w-full max-h-full flex-col overflow-auto bg-card! beautify-scrollbar;
+    }
+
+    @media (max-width: 767px) {
+        code.torchlight {
+            @apply text-xs;
+        }
+    }
+
+    .torchlight > .line {
+        @apply bg-transparent block shrink-0 py-1 tracking-tight;
+    }
+}
+
+@utility line {
+    .torchlight > & {
+        @apply block shrink-0 py-1 tracking-tight;
+    }
+
+    &.highlight {
+        @apply bg-white/10 min-w-full pr-4 border-l-2 border-white;
+    }
+
+    &.focus {
+        @apply blur-none;
+    }
+
+    .highlighted.focus > .line:not(.line.focus) {
+        @apply blur-xs transition duration-200;
+    }
+
+    .highlighted.focus:hover > .line:not(.line.focus) {
+        @apply blur-none;
+    }
+}
+
+@utility highlight {
+    &.line {
+        @apply bg-white/10 min-w-full pr-4 border-l-2 border-white;
+    }
+}
+
+@utility focus {
+    &.line {
+        @apply blur-none;
+    }
+
+    &.highlighted > .line:not(.line.focus) {
+        @apply blur-xs transition duration-200;
+    }
+
+    &.highlighted:hover > .line:not(.line.focus) {
+        @apply blur-none;
+    }
+}
+
+@utility highlighted {
+    &.focus > .line:not(.line.focus) {
+        @apply blur-xs transition duration-200;
+    }
+
+    &.focus:hover > .line:not(.line.focus) {
+        @apply blur-none;
+    }
+}
+
+@utility beautify-scrollbar {
+    &::-webkit-scrollbar {
+        width: 7px;
+        height: 4px;
+        background-color: rgba(0, 0, 0, 0);
+    }
+
+    &::-webkit-scrollbar-corner {
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        @apply bg-muted rounded;
+    }
+}
+
+@utility docs-layout {
+    /* Markdown already gives headings and examples their own rhythm. Keep
+       the page header from adding a second, oversized gap on desktop. */
+    & > :nth-child(2) {
+        margin-top: 0;
+    }
+
+    & > p code,
+    & > li code,
+    & > table code {
+        @apply rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm;
+    }
+
+    & > h1 {
+        @apply scroll-m-20 text-3xl font-extrabold tracking-tight lg:text-4xl;
+    }
+
+    & > h2 {
+        @apply mt-8 scroll-m-20 border-b pb-2 text-xl font-semibold tracking-tight first:mt-0;
+    }
+
+    & > h3 {
+        @apply scroll-m-20 text-lg font-semibold tracking-tight mt-4;
+    }
+
+    & > p {
+        @apply leading-7 not-first:mt-4;
+    }
+
+    & > p a,
+    & > li a,
+    & > blockquote a,
+    & > table a {
+        @apply underline underline-offset-2;
+    }
+
+    & > blockquote {
+        @apply mt-6 border-l-2 pl-6 italic;
+    }
+
+    & > ul:not([data-sidebar]) {
+        @apply my-6 ml-6 list-disc [&>li]:mt-2;
+    }
+
+    & > hr {
+        margin: 2rem 0 1rem 0;
+    }
+
+    & > table {
+        /* Markdown emits tables without a wrapper. Make the table itself the
+           scroll container so wide columns cannot widen the page. */
+        @apply block w-full max-w-full overflow-x-auto;
+    }
+
+    & > table tr {
+        @apply m-0 border-t p-0;
+    }
+
+    & > table th {
+        @apply border px-4 py-2 text-left font-bold [[align=center]]:text-center [[align=right]]:text-right;
+    }
+
+    & > table td {
+        @apply border px-4 py-2 text-left [[align=center]]:text-center [[align=right]]:text-right;
+    }
+}
+
+@source "./views/**/*.html";
+[x-cloak] { display: none !important; }

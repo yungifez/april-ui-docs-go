@@ -1,0 +1,44 @@
+{{template "april::breadcrumb" (dict "List" (render "breadcrumb-demo.list" .))}}
+
+{{define "breadcrumb-demo.breadcrumb-item"}}
+{{template "april::breadcrumb-link" (dict "Slot" "Home" "Attrs" (dict "href" "/"))}}
+{{end}}
+
+{{define "breadcrumb-demo.trigger"}}
+{{template "april::breadcrumb-elipsis" (dict)}}
+<span class="sr-only">Toggle menu</span>
+{{end}}
+
+{{define "breadcrumb-demo.content"}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Documentation")}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Themes")}}
+{{template "april::dropdown-menu-item" (dict "Slot" "GitHub")}}
+{{end}}
+
+{{define "breadcrumb-demo.breadcrumb-item-2"}}
+{{template "april::dropdown-menu" (dict
+    "Trigger" (render "breadcrumb-demo.trigger" .)
+    "TriggerAttrs" (dict "class" "flex items-center gap-1")
+    "Content" (render "breadcrumb-demo.content" .)
+    "ContentAttrs" (dict "align" "start"))}}
+{{end}}
+
+{{define "breadcrumb-demo.breadcrumb-item-3"}}
+{{template "april::breadcrumb-link" (dict
+    "Slot" "Components"
+    "Attrs" (dict "href" "/docs/0.1.0/components/accordion"))}}
+{{end}}
+
+{{define "breadcrumb-demo.breadcrumb-item-4"}}
+{{template "april::breadcrumb-page" (dict "Slot" "Breadcrumb")}}
+{{end}}
+
+{{define "breadcrumb-demo.list"}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-demo.breadcrumb-item" .))}}
+{{template "april::breadcrumb-separator" (dict)}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-demo.breadcrumb-item-2" .))}}
+{{template "april::breadcrumb-separator" (dict)}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-demo.breadcrumb-item-3" .))}}
+{{template "april::breadcrumb-separator" (dict)}}
+{{template "april::breadcrumb-item" (dict "Slot" (render "breadcrumb-demo.breadcrumb-item-4" .))}}
+{{end}}

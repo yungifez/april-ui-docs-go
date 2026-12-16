@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.PreviewName}} | April UI Go</title>
+<script src="{{vendorAsset "docs" "theme.js"}}"></script>
+<link rel="stylesheet" href="{{vendorAsset "docs" "examples.css"}}">
+{{if .HasEditor}}<script defer src="{{vendorAsset "april" "editor.js"}}"></script>{{end}}
+<script defer src="{{vendorAsset "april" "april.js"}}"></script>
+</head>
+<body><div data-preview="{{.PreviewName}}" class="flex min-h-screen w-full items-center justify-center p-10">{{.Preview}}</div></body>
+</html>

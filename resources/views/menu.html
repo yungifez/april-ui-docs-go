@@ -1,0 +1,27 @@
+{{range .Groups}}
+{{template "april::sidebar-group" (dict "Slot" (render "menu.group" (dict "Group" . "CurrentPath" $.CurrentPath)))}}
+{{end}}
+
+{{define "menu.group"}}
+{{template "april::sidebar-group-label" (dict "Slot" .Group.Label)}}
+{{template "april::sidebar-group-content" (dict "Slot" (render "menu.list" .))}}
+{{end}}
+
+{{define "menu.list"}}
+{{template "april::sidebar-menu" (dict "Slot" (render "menu.items" .))}}
+{{end}}
+
+{{define "menu.items"}}
+{{range .Group.Links}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "menu.link" (dict "Link" . "Active" (docsActive .Href $.CurrentPath))))}}
+{{end}}
+{{end}}
+
+{{define "menu.link"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Active" .Active
+    "Slot" (render "menu.text" .Link)
+    "Attrs" (dict "class" "no-underline" "href" .Link.Href "data-current-classes" "bg-sidebar-accent font-medium text-sidebar-accent-foreground"))}}
+{{end}}
+
+{{define "menu.text"}}<span class="capitalize">{{.Text}}</span>{{end}}

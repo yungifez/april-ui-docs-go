@@ -1,0 +1,8 @@
+{{template "april::calendar" (dict
+    "CaptionLayout" "dropdown"
+    "ShowOutsideDays" false
+    "ShowWeekNumber" true
+    "FromYear" (docsAdd .Year -2)
+    "ToYear" (docsAdd .Year 2)
+    "DefaultMonth" .Month
+    "Attrs" (dict "class" "rounded-md border"))}}

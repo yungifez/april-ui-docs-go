@@ -1,0 +1,27 @@
+{{template "april::tabs" (dict
+    "DefaultValue" "preview"
+    "List" (render "docs.preview.list" .)
+    "ListAttrs" (dict "class" "bg-transparent")
+    "Slot" (render "docs.preview.panels" .)
+    "Attrs" (dict "class" "relative my-3 mr-auto w-full"))}}
+
+{{define "docs.preview.list"}}
+{{template "april::tabs-trigger" (dict "Slot" "Preview" "Value" "preview" "Attrs" (dict "class" "w-fit"))}}
+{{template "april::tabs-trigger" (dict "Slot" "Code" "Value" "code" "Attrs" (dict "class" "w-fit"))}}
+{{end}}
+
+{{define "docs.preview.panels"}}
+{{template "april::tabs-content" (dict
+    "Value" "preview"
+    "Slot" (render "docs.preview.rendered" .)
+    "Attrs" (dict "class" "component-preview relative min-h-[350px] overflow-x-auto overflow-y-clip rounded-md border" "data-preview" .Name))}}
+{{template "april::tabs-content" (dict
+    "Value" "code"
+    "Slot" (render "docs.code-block" .Name)
+    "Attrs" (dict "class" "h-[350px] max-h-[350px] overflow-hidden" "data-code" .Name))}}
+{{end}}
+
+{{define "docs.preview.rendered"}}
+<div class="absolute top-0 right-0 p-3.5 w-fit flex">{{template "docs.copy-button" (docsSource .Name)}}</div>
+<div class="w-full justify-center items-center min-h-[350px] p-10 flex">{{.Preview}}</div>
+{{end}}

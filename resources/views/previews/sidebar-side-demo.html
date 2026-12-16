@@ -1,0 +1,47 @@
+{{template "april::sidebar-layout" (dict
+    "Slot" (render "sidebar-side-demo.sidebar-layout" .)
+    "Attrs" (dict "class" "min-h-[620px] border rounded-lg overflow-hidden"))}}
+
+{{define "sidebar-side-demo.sidebar-inset"}}
+{{template "april::sidebar-trigger" (dict)}}
+<p class="mt-4 text-sm text-muted-foreground">The sidebar sits on the right.</p>
+{{end}}
+
+{{define "sidebar-side-demo.header"}}
+<span class="font-semibold px-2">Acme Inc</span>
+{{end}}
+
+{{define "sidebar-side-demo.sidebar-menu-item"}}
+{{template "april::sidebar-menu-button-link" (dict "Slot" "Inbox" "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-side-demo.sidebar-menu"}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-side-demo.sidebar-menu-item" .))}}
+{{end}}
+
+{{define "sidebar-side-demo.sidebar-group-content"}}
+{{template "april::sidebar-menu" (dict "Slot" (render "sidebar-side-demo.sidebar-menu" .))}}
+{{end}}
+
+{{define "sidebar-side-demo.sidebar-group"}}
+{{template "april::sidebar-group-content" (dict "Slot" (render "sidebar-side-demo.sidebar-group-content" .))}}
+{{end}}
+
+{{define "sidebar-side-demo.content"}}
+{{template "april::sidebar-group" (dict "Slot" (render "sidebar-side-demo.sidebar-group" .))}}
+{{end}}
+
+{{define "sidebar-side-demo.sidebar"}}
+{{template "april::sidebar-rail" (dict)}}
+{{end}}
+
+{{define "sidebar-side-demo.sidebar-layout"}}
+{{template "april::sidebar-inset" (dict
+    "Slot" (render "sidebar-side-demo.sidebar-inset" .)
+    "Attrs" (dict "class" "p-4"))}}
+{{template "april::sidebar" (dict
+    "Slot" (render "sidebar-side-demo.sidebar" .)
+    "Side" "right"
+    "Header" (render "sidebar-side-demo.header" .)
+    "Content" (render "sidebar-side-demo.content" .))}}
+{{end}}

@@ -1,0 +1,7 @@
+<div class="flex flex-col items-center gap-2 text-center">
+    <p>Disable the worst day of the week</p>
+    {{template "april::calendar" (dict
+        "Mode" "single"
+        "Disabled" (dict "dayOfWeek" 1)
+        "Attrs" (dict "class" "rounded-md border"))}}
+</div>

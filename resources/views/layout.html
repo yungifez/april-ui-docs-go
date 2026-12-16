@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{.Title}} | April UI Go</title>
+<meta name="description" content="{{.Description}}">
+<script src="{{vendorAsset "docs" "theme.js"}}"></script>
+<link rel="icon" type="image/svg+xml" href="{{vendorAsset "docs" "favicon.svg"}}">
+<link rel="stylesheet" href="{{vendorAsset "docs" "examples.css"}}">
+{{if .HasEditor}}<script defer src="{{vendorAsset "april" "editor.js"}}"></script>{{end}}
+<script defer src="{{vendorAsset "april" "april.js"}}"></script>
+<script defer src="{{vendorAsset "docs" "docs.js"}}"></script>
+</head>
+<body class="scroll-smooth">
+{{template "header" .}}
+<main class="max-w-screen min-h-screen">
+{{template "april::sidebar-layout" (dict "Slot" (render "layout.body" .) "Attrs" (dict "class" "items-start px-3"))}}
+</main>
+{{template "footer" .}}
+</body>
+</html>
+
+{{define "layout.body"}}
+{{template "april::sidebar" (dict
+    "Collapsible" "none"
+    "Content" (render "menu" .)
+    "ContentAttrs" (dict "class" "beautify-scrollbar")
+    "Attrs" (dict "class" "hidden h-[calc(100vh-16px)] w-full bg-background shrink-0 lg:sticky lg:top-0 lg:flex lg:w-fit lg:min-w-[270px] max-h-[calc(100vh-16px)]"))}}
+{{template "april::sidebar-inset" (dict
+    "Slot" (render "layout.main" .)
+    "Attrs" (dict "class" "relative bg-transparent min-w-0 max-w-full docs-layout lg:mx-auto px-2 lg:max-w-3xl py-6 lg:gap-4 lg:py-8"))}}
+{{end}}
+
+{{define "layout.main"}}
+<div class="space-y-2"><h1 class="scroll-m-20 text-4xl font-bold tracking-tight">{{.Title}}</h1><p class="text-lg text-muted-foreground">{{.Description}}</p></div>
+{{block "content" .}}{{end}}
+{{end}}

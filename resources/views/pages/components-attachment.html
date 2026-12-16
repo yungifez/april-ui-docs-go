@@ -1,0 +1,11 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "attachment-demo" "Preview" (render "previews.attachment-demo" $))}}
+<p>Use content arguments for the attachment media, content, and actions. Use <code>attachment-action</code> for each repeatable action and <code>attachment-group</code> when displaying multiple attachments.</p>
+{{template "docs.code-block" "block-13"}}
+<p>Supported states are <code>done</code>, <code>uploading</code>, <code>processing</code>, and <code>error</code>. Set <code>orientation=&quot;vertical&quot;</code> to stack the media above the metadata.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

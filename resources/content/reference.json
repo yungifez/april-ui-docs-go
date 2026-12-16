@@ -1,0 +1,1208 @@
+{
+  "pages": [
+    {
+      "slug": "components/accordion",
+      "title": "Accordion",
+      "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+      "body": "\n\n<div data-reference-block=\"block-1\"></div>\n\n\nWhen `type` attribute is set to `single`, the collapsible attribute allows the currently opened accordion item to be closed\n\nWhen the `type` attribute is set to multiple, multiple items can be opened at once.\n\n\n<div data-reference-block=\"block-2\"></div>\n\n\nThe component dispatches a `value-change` event with the current active value in `$event.detail.value`, which is an array when type is multiple and a string when type is single. The legacy `valueChange` event is also dispatched. The value of an accordion item is `accordion-item-{index}`.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/alert-dialog",
+      "title": "Alert Dialog",
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "body": "\n\n\n<div data-reference-block=\"block-4\"></div>\n\n\nUse an alert dialog for destructive or consequential actions. The dialog stays open until the user chooses an action.\n\n\n<div data-reference-block=\"block-3\"></div>\n\n\nThe `trigger`, `content`, `title`, and `description` regions are content arguments. The footer uses `Slot` because it can contain multiple actions.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/alert",
+      "title": "Alert",
+      "description": "Displays a callout for user attention.",
+      "body": "\n\n\n<div data-reference-block=\"block-6\"></div>\n\n\n## Destructive\n\n<div data-reference-block=\"block-7\"></div>\n\n\n## Dismissable alert\nThe `alert` component supports being dismissed (ie the alert can be hidden when the close button is pressed).\n\n\n<div data-reference-block=\"block-8\"></div>\n\n\n## Dismiss On Timeout\nAdditionally, an alert can be dismissed after a timeout\n\n\n<div data-reference-block=\"block-9\"></div>\n\n\nYou could also decide to start the timeout on intersect\n\n\n<div data-reference-block=\"block-10\"></div>\n\n\n## Heading level\n\nThe title renders as an `h2`, one level under the page heading. A reader who\nmoves by heading needs the levels to step down one at a time. Set `level` when\nthe alert sits inside a section that already holds a heading.\n\n\n<div data-reference-block=\"block-5\"></div>\n\n\n### Props\n\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n| `level` | `integer` | `2` | The heading level the title renders as. Accepts 1 to 6. |\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/aspect-ratio",
+      "title": "Aspect Ratio",
+      "description": "Displays content inside a box with a consistent width-to-height ratio.",
+      "body": "\n\n\n<div data-reference-block=\"block-12\"></div>\n\n\nPass a CSS aspect-ratio value through the `ratio` attribute. The component uses `Slot` for the content it constrains.\n\n\n<div data-reference-block=\"block-11\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/attachment",
+      "title": "Attachment",
+      "description": "Displays a file or image attachment with media, metadata, state, and actions.",
+      "body": "\n\n\n<div data-reference-block=\"block-14\"></div>\n\n\nUse content arguments for the attachment media, content, and actions. Use `attachment-action` for each repeatable action and `attachment-group` when displaying multiple attachments.\n\n\n<div data-reference-block=\"block-13\"></div>\n\n\nSupported states are `done`, `uploading`, `processing`, and `error`. Set `orientation=\"vertical\"` to stack the media above the metadata.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/avatar",
+      "title": "Avatar",
+      "description": "An image element with a fallback for representing the user.",
+      "body": "\n\n<div data-reference-block=\"block-15\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/badge",
+      "title": "Badge",
+      "description": "Displays a badge or a component that looks like a badge.",
+      "body": "\n\n<div data-reference-block=\"block-16\"></div>\n\n\n## Variant examples\nThe badge component comes in multiple variants\n\n### Default\n\n<div data-reference-block=\"block-17\"></div>\n\n\n---\n### Secondary\n\n<div data-reference-block=\"block-18\"></div>\n\n\n---\n### Outline\n\n<div data-reference-block=\"block-19\"></div>\n\n\n---\n### Destructive\n\n<div data-reference-block=\"block-20\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/banner",
+      "title": "Banner",
+      "description": "Displays a temporary message at the top or bottom of an application.",
+      "body": "\n\n\n<div data-reference-block=\"block-22\"></div>\n\n\nThe banner is hidden on first render, then displays after `display-after` milliseconds. Use the `body` slot for the message and add `dismissable` when the user should be able to close it.\n\n\n<div data-reference-block=\"block-21\"></div>\n\n\nSet `position=\"bottom\"` to anchor the banner to the bottom of the viewport. Set `position=\"none\"` when the banner belongs inside a contained layout.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/breadcrumb",
+      "title": "Breadcrumb",
+      "description": "Displays the path to the current resource using a hierarchy of links.",
+      "body": "\n\n\n<div data-reference-block=\"block-23\"></div>\n\n\n## Custom Separator\n\nYou can use a custom item as `separator` for `breadcrumb-separator`.\n\n<div data-reference-block=\"block-24\"></div>\n\n\n## Dropdown\n\nYou can compose `breadcrumb-item` with a `dropdown-menu` to create a dropdown in the breadcrumb.\n\n<div data-reference-block=\"block-25\"></div>\n\n\n## Collapsed\n\nWe provide a `breadcrumb-elipsis` component to show a collapsed state when the breadcrumb is too long.\n\n<div data-reference-block=\"block-26\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/bubble",
+      "title": "Bubble",
+      "description": "Displays conversational content in a message bubble.",
+      "body": "\n\n\n<div data-reference-block=\"block-28\"></div>\n\n\nThe `Slot` field is the bubble's primary content. Use `align` and `variant` to change its position and visual treatment. Use `bubble-group` for a sequence of related bubbles.\n\n\n<div data-reference-block=\"block-27\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/button-group",
+      "title": "Button Group",
+      "description": "Groups related buttons together with consistent spacing and borders.",
+      "body": "\n\n\n<div data-reference-block=\"block-30\"></div>\n\n\nPlace buttons in the `Slot` field. Set `orientation=\"vertical\"` for a stacked group and label the group with `aria-label` or `aria-labelledby`.\n\n\n<div data-reference-block=\"block-29\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/button",
+      "title": "Button",
+      "description": "Displays a button.",
+      "body": "\n\n<div data-reference-block=\"block-32\"></div>\n\n\n## Button Link\nThe examples below also work with the button link component, which just uses an `a` tag under the hood\n\n<div data-reference-block=\"block-33\"></div>\n\n\n## Variant examples\nThe button component comes in multiple variants\n\n### Default\n\n<div data-reference-block=\"block-34\"></div>\n\n\n---\n### Secondary\n\n<div data-reference-block=\"block-35\"></div>\n\n\n---\n### Destructive\n\n<div data-reference-block=\"block-36\"></div>\n\n\n---\n### Outline\n\n<div data-reference-block=\"block-37\"></div>\n\n\n---\n### Ghost\n\n<div data-reference-block=\"block-38\"></div>\n\n\n---\n### Link\n\n<div data-reference-block=\"block-39\"></div>\n\n\nYou can also use the none variant and style the button yourself\n\n## Size examples\nThe button component comes in multiple sizes\n\n\n<div data-reference-block=\"block-44\"></div>\n\n\n---\n### Default\n\n<div data-reference-block=\"block-40\"></div>\n\n\n---\n### Icon\n\n<div data-reference-block=\"block-41\"></div>\n\n\n---\n### Small\n\n<div data-reference-block=\"block-42\"></div>\n\n\n---\n### Large\n\n<div data-reference-block=\"block-43\"></div>\n\n\n\n## Overriding styles\n\nA class you pass replaces the class it conflicts with, rather than sitting next to it. `size=\"icon\" class=\"h-7 w-7\"`\ngives you a 7 by 7 button, not a fight between two heights.\n\n\n<div data-reference-block=\"block-31\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/calendar",
+      "title": "Calendar",
+      "description": "A date field component that allows users to enter and edit date.",
+      "body": "\n\n\n<div data-reference-block=\"block-49\"></div>\n\n\n\n<div data-reference-block=\"block-61\"></div>\n\n\nThe calendar supports single, multiple, and range selection, keyboard navigation, month/year controls, and disabled-date matchers.\n\n| Prop | Type | Description |\n|---|---|---|\n| `mode` | `\"single\"` \\| `\"multiple\"` \\| `\"range\"` | Selection mode. Defaults to `single`. |\n| `selected` | `string` \\| `Date` \\| mode-specific array | Initial selection. |\n| `disabled` | `array` | Disabled-date matchers. |\n| `required` | `boolean` | Prevent clearing the current selection. |\n\n## Common configurations\n\nThe default calendar keeps the original April UI appearance. These options add common shadcn calendar variants without requiring a different component.\n\n| Prop | Type | Description |\n|---|---|---|\n| `captionLayout` | `\"label\"` \\| `\"dropdown\"` \\| `\"dropdown-months\"` \\| `\"dropdown-years\"` | Text labels or native month/year selectors. |\n| `showOutsideDays` | `boolean` | Render days from adjacent months. Defaults to `true`. |\n| `fixedWeeks` | `boolean` | Keep six rows for a stable height. Defaults to `true`. |\n| `showWeekNumber` | `boolean` | Add ISO week numbers to the grid. |\n| `numberOfMonths` | `int` | Render up to twelve consecutive months. |\n| `pagedNavigation` | `boolean` | Move by the number of visible months. |\n| `weekStartsOn` | `0`–`6` | First weekday (`0` is Sunday). |\n| `defaultMonth` | `string` \\| `Date` | Month shown when no selection exists. |\n| `fromMonth` / `startMonth` | `string` \\| `Date` | Earliest navigable month. |\n| `toMonth` / `endMonth` | `string` \\| `Date` | Latest navigable month. |\n| `fromYear` / `toYear` | `int` | Bounds for the year dropdown. |\n| `hideNavigation` | `boolean` | Hide previous/next controls. |\n\nThe component dispatches `value-change` with `{ detail: { value } }`. The existing `change` and `select` events remain available:\n\n\n<div data-reference-block=\"block-45\"></div>\n\n\n### Dropdown caption and week numbers\n\n\n<div data-reference-block=\"block-50\"></div>\n\n\n### Multiple months\n\n\n<div data-reference-block=\"block-51\"></div>\n\n\n## Selection modes\n\n### Single mode\n\nWhen `mode=\"single\"`, one day can be selected at a time. The `select` event's `$event.detail.value` contains a JavaScript `Date` or `null`.\n\n\n<div data-reference-block=\"block-52\"></div>\n\n\n| Prop | Type | Description |\n|---|---|---|\n| `@select` | `Alpine event listener` | Runs when the selected day changes. |\n| `required` | `boolean` | Ensures a selected day cannot be cleared. |\n\n### Multiple mode\n\nWhen `mode=\"multiple\"`, users can select several days. The event value is an array of JavaScript `Date` objects.\n\n\n<div data-reference-block=\"block-53\"></div>\n\n\nUse `max` to limit the number of selected days.\n\n\n<div data-reference-block=\"block-46\"></div>\n\n\n\n<div data-reference-block=\"block-54\"></div>\n\n\n### Range mode\n\nWhen `mode=\"range\"`, the event value is an object with `from` and `to` JavaScript `Date` values. `min` and `max` limit the number of days between the endpoints.\n\n\n<div data-reference-block=\"block-55\"></div>\n\n\nUse `min` and `max` to constrain the length of the selected range:\n\n\n<div data-reference-block=\"block-47\"></div>\n\n\n\n<div data-reference-block=\"block-56\"></div>\n\n\n## Disabling dates\n\nPass an array of matcher objects to `disabled`. A `dates` matcher disables exact dates, `before`/`after` disables a range (the boundary itself remains enabled), and `dayOfWeek` accepts a number or an array from `0` (Sunday) to `6` (Saturday).\n\nLaravel serializes `now()` on the server. April converts ISO timestamps to the visitor's local calendar date in the browser, so a date-only rule such as `now()` follows the user's local day. If your application stores a timezone per user, apply it before building the value, for example `now()->setTimezone($user->timezone)`.\n\n\n<div data-reference-block=\"block-57\"></div>\n\n\n<div data-reference-block=\"block-58\"></div>\n\n\n<div data-reference-block=\"block-59\"></div>\n\n\n<div data-reference-block=\"block-60\"></div>\n\n\nThe same matcher types can be used independently:\n\n\n<div data-reference-block=\"block-48\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/card",
+      "title": "Card",
+      "description": "Displays a card with header, content, and footer.",
+      "body": "\n\n<div data-reference-block=\"block-63\"></div>\n\n\n\n## Heading level\n\nThe title renders as an `h2`, one level under the page heading. A reader who\nmoves by heading needs the levels to step down one at a time. Set `level` when\nthe card sits inside a section that already holds a heading.\n\n\n<div data-reference-block=\"block-62\"></div>\n\n\n### Props\n\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n| `level` | `integer` | `2` | The heading level the title renders as. Accepts 1 to 6. |\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/carousel",
+      "title": "Carousel",
+      "description": "A slideshow for cycling through a collection of content.",
+      "body": "\n\n\n<div data-reference-block=\"block-65\"></div>\n\n\nUse `carousel-item` for each slide. The `Slot` field is a collection, so each repeated slide is a child component. The carousel supports horizontal and vertical orientation and can loop or stop at its bounds.\n\n\n<div data-reference-block=\"block-64\"></div>\n\n\nSet `orientation=\"vertical\"` for a vertical carousel or use `:loop=\"false\"` to disable wrapping.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/chart",
+      "title": "Chart",
+      "description": "Responsive Alpine charts with shadcn-style config, tooltips, legends, and theme tokens.",
+      "body": "\n\n\n<div data-reference-block=\"block-66\"></div>\n\n\nCharts follow shadcn's data/config model. `data` holds the values while `config` holds labels and colors. The chart draws a grid, axes, legend, and hover or keyboard tooltip without a JavaScript chart dependency.\n\n<div data-reference-block=\"block-198\"></div>\n\nSet `type=\"line\"` or `type=\"area\"` to change the chart geometry. The default is `bar`. The five theme-aware color tokens are `var(--chart-1)` through `var(--chart-5)`.\n\nUse the left and right arrow keys while the chart is focused to inspect each data point. The existing `chart-bar` component remains available as a static fallback when you do not pass `data`.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/checkbox",
+      "title": "Checkbox",
+      "description": "Displays a native checkbox with April UI styling.",
+      "body": "\n\n\n<div data-reference-block=\"block-68\"></div>\n\n\nThe checkbox is a styled input. Use a label with a matching `for` and `id` so the complete control remains easy to use with a pointer or keyboard.\n\n\n<div data-reference-block=\"block-67\"></div>\n\n\nAll native input attributes, including `checked`, `disabled`, `required`, and `value`, are passed through.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/collapsible",
+      "title": "Collapsible",
+      "description": "An interactive component which expands and collapses a panel.",
+      "body": "\n\n\n<div data-reference-block=\"block-72\"></div>\n\n\n## Usage\n\nUse `trigger` for the control and `content` for the panel. The panel stays hidden until the trigger is activated.\n\n\n<div data-reference-block=\"block-69\"></div>\n\n\n## Composition\n\nThe component has two content arguments:\n\n\n<div data-reference-block=\"block-71\"></div>\n\n\nKeep the trigger and content in the same `april.collapsible()` component. The component connects them with `id`, `aria-controls`, and `aria-labelledby` attributes.\n\n## Controlled state\n\nUse `open` to start expanded. Use `x-model` when another state owns the value.\n\n\n<div data-reference-block=\"block-70\"></div>\n\n\n## Nested panels\n\nPlace another `april.collapsible()` in the content argument to create a nested panel.\n\n<div data-reference-block=\"block-199\"></div>\n\n## API reference\n\n### Props\n\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n| `open` | `boolean` | `false` | Starts the panel in the open state. |\n| `disabled` | `boolean` | `false` | Prevents the trigger from changing the state. |\n\n### Content arguments\n\n| Argument | Description |\n| --- | --- |\n| `trigger` | The button or control that toggles the panel. |\n| `content` | The panel content. |\n\nThe root, trigger, and content expose `data-state=\"open\"` or `data-state=\"closed\"` for styling. The root exposes `data-disabled` when the component is disabled.\n\nPress Enter or Space on the trigger to toggle the panel.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/combobox",
+      "title": "Combobox",
+      "description": "An input with a searchable list of selectable options.",
+      "body": "\n\n\n<div data-reference-block=\"block-74\"></div>\n\n\nEach option is a child component because a combobox can contain multiple options. The `Slot` field holds those options, while `empty` provides the empty-state message.\n\n\n<div data-reference-block=\"block-73\"></div>\n\n\nThe selected value is submitted under the `name` attribute. The component dispatches `value-change` with `{ detail: { value } }`; the existing `change` event remains available.\n\nThe panel stays in the component flow by default. Use `x-teleport=\"body\"` when the panel must escape an overflow or\nstacking context, just like the other April overlay components.\n\nUse `value` for the initial selection or `attrs={\"x-model\": \"selectedValue\"}` for an Alpine binding. Values are compared as strings so numeric model IDs work with option values rendered in HTML. The trigger supports Enter, Space, and Arrow Down; the search field supports Arrow Up, Arrow Down, Enter, and Escape.\n\n## Accessibility\n\nThe search field carries `role=\"combobox\"`. It reports its state through\n`aria-expanded`, names its list through `aria-controls`, and names the option\nunder the keyboard through `aria-activedescendant`. The trigger reports the\nsame state and carries `aria-haspopup=\"listbox\"`. The list carries\n`role=\"listbox\"` and points back at the trigger with `aria-labelledby`.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/command",
+      "title": "Command",
+      "description": "Fast, composable, styled command menu.",
+      "body": "\n\n<div data-reference-block=\"block-75\"></div>\n\n\nThe command input is modelable as `value` and dispatches `value-change` with `{ detail: { value } }`. The legacy `valueChange` event remains available.\n\n\n<div data-reference-block=\"block-77\"></div>\n\n\n## Dialog\n\n<div data-reference-block=\"block-76\"></div>\n\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/context-menu",
+      "title": "Context Menu",
+      "description": "Displays a menu of actions at the user's pointer position.",
+      "body": "\n\n\n<div data-reference-block=\"block-79\"></div>\n\n\nPut the context-menu target in the named `trigger` argument. Put the repeatable menu items in the named `Content` field. The `Slot` field remains supported for existing code.\n\n\n<div data-reference-block=\"block-78\"></div>\n\n\nUse `context-menu-label` and `context-menu-separator` to organize larger menus. The menu closes after an item is selected, when Escape is pressed, or when the user clicks elsewhere.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/data-table",
+      "title": "Data Table",
+      "description": "A client-side Alpine data table with sorting, search, selection, pagination, and custom cells.",
+      "body": "\n\n\n<div data-reference-block=\"block-81\"></div>\n\n\nPass row data and column definitions to enable the interactive table. It supports sorting, full-table search, row selection, pagination, an empty state, and `query-change` / `selection-change` events for an application server integration.\n\n\n<div data-reference-block=\"block-80\"></div>\n\n\nColumns accept `key`, `label`, `sortable`, `searchable`, and `align` (`left`, `center`, or `right`). Pass captured cell markup through `cellSlots={\"status\": status_cell}` to customize the status column. Alpine exposes `row` inside that markup. Use the `header` and `body` arguments for static tables without `columns`.\n\n## Controlled data\n\nPass `pagination` with `mode: controlled` when another system owns the query. April displays the supplied page and emits `query-change`; it does not choose an API client or backend transport. Send a `data-table:sync` browser event with `{ id, data, pagination }` to replace the visible page without remounting the component.\n\n\n\nLivewire integration is not included in April UI Go.\n"
+    },
+    {
+      "slug": "components/date-picker",
+      "title": "Date Picker",
+      "description": "A date picker component.",
+      "body": "\n\n<div data-reference-block=\"block-82\"></div>\n\n\nThe date picker is built using the `calendar` component. Use `mode`, `required`, and `value` to configure it. Use `name`, `from-name`, and `to-name` for form field names. Other attributes are applied to the date-picker root and are not duplicated on its hidden inputs.\n\nThe calendar stays in the component flow by default. Use `x-teleport=\"body\"` when it must escape an overflow or\nstacking context.\n\n\n<div data-reference-block=\"block-83\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/dialog",
+      "title": "Dialog",
+      "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+      "body": "\n\n\n<div data-reference-block=\"block-85\"></div>\n\n\n## Custom close button\n\n<div data-reference-block=\"block-86\"></div>\n\n\n## Breaking out of parent context\n\nTo avoid Z-Index and other bizarre CSS issues (looking at you `backdrop-filter:blur`), the `dialog` component supports x-teleport provided by Alpine, you however do not need to wrap the dialog in a `template` element.\n\n\n<div data-reference-block=\"block-87\"></div>\n\n\n## Heading level\n\nThe title renders as an `h2`, one level under the page heading. A reader who\nmoves by heading needs the levels to step down one at a time. Set `level` when\nthe dialog sits inside a section that already holds a heading.\n\n\n<div data-reference-block=\"block-84\"></div>\n\n\n### Props\n\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n| `level` | `integer` | `2` | The heading level the title renders as. Accepts 1 to 6. |\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/dropdown-menu",
+      "title": "Dropdown Menu",
+      "description": "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
+      "body": "\n\n\n<div data-reference-block=\"block-88\"></div>\n\n\n## Breaking out of parent context\n\nTo avoid Z-Index and other bizarre CSS issues, the component supports x-teleport provided by Alpine, you however do not need to wrap the dialog in a `template` element.\n\n\n<div data-reference-block=\"block-89\"></div>\n\n\n## Menu labels\n\n`dropdown-menu-label` names a group of items inside the menu. It renders as a\n`div`, not a heading, so it stays out of the page heading order.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/editor",
+      "title": "Editor",
+      "description": "A rich text editor with a configurable toolbar.",
+      "body": "\n\n\n<div data-reference-block=\"block-93\"></div>\n\n\nLoad `editor.js` before `april.js` with deferred script tags in the layout that renders the editor. Use `vendor_asset(\"april\", \"editor.js\")` and `vendor_asset(\"april\", \"april.js\")` for their URLs. See the [installation guide](/docs/0.1.0/installation). The editor bundle is optional so\npages that do not use `april.editor()` do not load TipTap.\n\n## Usage\n\nThe editor stores HTML. Use `name` for native form submission. Use `attrs={\"x-model\": \"content\"}` for an Alpine-controlled value. It dispatches `value-change` with the updated HTML; the existing `input` and `change` events remain available.\n\n\n<div data-reference-block=\"block-90\"></div>\n\n\nThe editor updates its model when the content changes. It accepts an HTML string through `value`.\n\n## Toolbar props\n\nUse a prop for each toolbar control. A present prop enables the control. Set the prop to `false` to disable it.\n\n| Prop | Default | Description |\n| --- | --- | --- |\n| `bold` | `true` | Toggle bold text. |\n| `italic` | `true` | Toggle italic text. |\n| `strike` | `true` | Toggle struck text. |\n| `heading` | `true` | Toggle a level-two heading. |\n| `bullet-list` | `true` | Toggle a bullet list. |\n| `ordered-list` | `true` | Toggle a numbered list. |\n| `blockquote` | `true` | Toggle a blockquote. |\n| `code-block` | `true` | Toggle a code block. |\n| `link` | `true` | Add or remove a link. |\n| `horizontal-rule` | `true` | Add a horizontal rule. |\n| `undo` | `true` | Undo the last change. |\n| `redo` | `true` | Redo the last undone change. |\n\nUse `buttons` when the toolbar comes from application data. The array accepts the same names in camel case or kebab case.\n\n\n<div data-reference-block=\"block-91\"></div>\n\n\nWhen you use `buttons`, individual props can still override a control:\n\n\n<div data-reference-block=\"block-92\"></div>\n\n\n## API reference\n\n### Props\n\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n| `name` | `string` | `''` | Adds a hidden named input for form submission. |\n| `value` | `string` | `''` | Sets the initial HTML value. |\n| `placeholder` | `string` | `Write something...` | Sets the content region placeholder data. |\n| `buttons` | `array` | `null` | Sets the toolbar controls. |\n| `disabled` | `boolean` | `false` | Prevents editing and toolbar actions. |\n\nThe component exposes its HTML value through `x-modelable=\"value\"`.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/input-group",
+      "title": "Input Group",
+      "description": "Groups a native input, label, and validation message.",
+      "body": "\n\n\n<div data-reference-block=\"block-95\"></div>\n\n\nUse `input-group` when a form control needs a label and Laravel validation errors in one unit. The group reads the field name from `name` and uses the matching error key by default.\n\n\n<div data-reference-block=\"block-94\"></div>\n\n\nPass `error-name` or `error-bag` when the validation key differs. Use `inline` for compact controls such as checkboxes, radios, and range inputs. Add `prevent-errors` when the group should not render validation output.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/input",
+      "title": "Input",
+      "description": "Displays a form input field or a component that looks like an input field.",
+      "body": "\n\n\n<div data-reference-block=\"block-96\"></div>\n\n\n## File\n\n\n<div data-reference-block=\"block-97\"></div>\n\n\n## Disabled\n\n\n<div data-reference-block=\"block-98\"></div>\n\n\n## Checkbox (and radio)\n\n\n<div data-reference-block=\"block-99\"></div>\n\n\n## With label component\n\n\n<div data-reference-block=\"block-100\"></div>\n\n\n## With button component\n\n\n<div data-reference-block=\"block-101\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/label",
+      "title": "Label",
+      "description": "Renders an accessible label associated with controls.",
+      "body": "\n\n\n<div data-reference-block=\"block-102\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/loading-spinner",
+      "title": "Loading Spinner",
+      "description": "Indicates that an operation is in progress.",
+      "body": "\n\n\n<div data-reference-block=\"block-104\"></div>\n\n\nUse the default size for inline loading states and `size=\"lg\"` for a larger surface. The spinner includes an accessible loading label for screen readers.\n\n\n<div data-reference-block=\"block-103\"></div>\n\n\nPass classes such as `text-primary` to set the spinner color.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/native-select",
+      "title": "Native Select",
+      "description": "Displays a styled browser-native select control.",
+      "body": "\n\n\n<div data-reference-block=\"block-106\"></div>\n\n\nUse the native select when you want the browser to own option rendering, keyboard behavior, and mobile selection UI.\n\n\n<div data-reference-block=\"block-105\"></div>\n\n\nNative `select` and `option` attributes pass through as usual.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/popover",
+      "title": "Popover",
+      "description": "Displays rich content in a portal, triggered by a button.",
+      "body": "\n\n\n<div data-reference-block=\"block-107\"></div>\n\n\nUse the generic `trigger` and `content` slots. The older `popover-trigger` and `popover-content` names remain supported.\n\n## Breaking out of parent context\n\nTo avoid Z-Index and other bizarre CSS issues, the `popover` component supports x-teleport provided by Alpine, you however do not need to wrap the dialog in a `template` element.\n\n\n<div data-reference-block=\"block-108\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/select",
+      "title": "Select",
+      "description": "Displays a list of options for the user to pick from—triggered by a button.",
+      "body": "\n\n\n<div data-reference-block=\"block-109\"></div>\n\n\nUse `x-model` for the selected value. The component dispatches `value-change` with `{ detail: { value } }` when the selection changes. The legacy `change` event remains available. The optional `trigger` argument customizes the trigger content and its attributes; the default trigger remains available when the slot is omitted.\n\nUse `attrs={\"x-model\": \"selectedValue\"}` inside an Alpine component to bind its state. Livewire is not supported in this port.\n\nFor a single select, an empty bound value defaults to the first enabled option. This keeps the submitted field populated without requiring the user to open the picker first.\n\n## Multiple Select\n\nThe component also supports multiple select\n\n\n<div data-reference-block=\"block-110\"></div>\n\n\n## Options\n\nYou can write plain `option` tags, as above. You can also use the `select-option` component, which gives you\n`value`, `selected` and `disabled` as attributes.\n\n\n<div data-reference-block=\"block-111\"></div>\n\n\n## Native Select\nYou can optionally use the native brwoser select\n\n\n<div data-reference-block=\"block-112\"></div>\n\n\n## Accessibility\n\nThe trigger carries `role=\"combobox\"` with `aria-haspopup=\"listbox\"`, so a\nscreen reader announces a select rather than a button. It reports its state\nthrough `aria-expanded` and names its list through `aria-controls`. The list\ncarries `role=\"listbox\"`, points back at the trigger with `aria-labelledby`,\nand reports `aria-multiselectable` when `multiple` is set. Each option carries\n`role=\"option\"` with `aria-selected` and `aria-disabled`.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/separator",
+      "title": "Separator",
+      "description": "Separates content with a horizontal or vertical rule.",
+      "body": "\n\n\n<div data-reference-block=\"block-114\"></div>\n\n\nThe separator is horizontal by default. Set `orientation=\"vertical\"` when it sits between items in a row.\n\n\n<div data-reference-block=\"block-113\"></div>\n\n\nUse the component's classes and semantic color tokens to match the surrounding surface.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/sheet",
+      "title": "Sheet",
+      "description": "Extends the Dialog component to display content that complements the main content of the screen.",
+      "body": "\n\n\n<div data-reference-block=\"block-116\"></div>\n\n\n## Side\n\nUse the side attribute in the `sheet` slot to indicate the edge of the screen where the component will appear. The values can be top, right, bottom or left.\n\n\n<div data-reference-block=\"block-117\"></div>\n\n\n## Heading level\n\nThe title renders as an `h2`, one level under the page heading. A reader who\nmoves by heading needs the levels to step down one at a time. Set `level` when\nthe sheet sits inside a section that already holds a heading.\n\n\n<div data-reference-block=\"block-115\"></div>\n\n\n### Props\n\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n| `level` | `integer` | `2` | The heading level the title renders as. Accepts 1 to 6. |\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/sidebar",
+      "title": "Sidebar",
+      "description": "A composable, collapsible sidebar for application layouts.",
+      "body": "\n\n\n<div data-reference-block=\"block-127\"></div>\n\n\nThe sidebar is not one component. It is a set of parts you put together, so you can build the layout your app needs\ninstead of the one I guessed you needed.\n\n## Anatomy\n\nWrap everything in `sidebar-layout`. It holds the open state, so the sidebar, the trigger and the page content all\nagree on whether the sidebar is open.\n\n\n<div data-reference-block=\"block-118\"></div>\n\n\nA menu button opens the sidebar when you click it. This is safe inside another component, because the button reaches\nthe sidebar by name: a submenu trigger opens the sidebar and its own children on the same click. Pass\n`:expand-sidebar=\"false\"` when a button must leave the sidebar alone:\n\n\n<div data-reference-block=\"block-119\"></div>\n\n\n\n<div data-reference-block=\"block-132\"></div>\n\n\n---\n\n## Collapsible\n\nThe `collapsible` attribute decides what happens when the sidebar closes. It takes three values.\n\n### Offcanvas\n\nThe default. The sidebar slides off the screen.\n\n\n<div data-reference-block=\"block-128\"></div>\n\n\n---\n\n### Icon\n\nThe sidebar shrinks to icon width and keeps the icons visible. Labels, badges, actions and submenus hide themselves.\n\n\n<div data-reference-block=\"block-120\"></div>\n\n\n---\n\n### None\n\nThe sidebar never collapses. Use it when you want a plain, always open panel.\n\n\n<div data-reference-block=\"block-121\"></div>\n\n\n---\n\n## Side\n\nUse the `side` attribute to put the sidebar on the right. The border, the rail and the mobile panel all follow.\n\n\n<div data-reference-block=\"block-129\"></div>\n\n\n---\n\n## Variants\n\nThe `variant` attribute takes `sidebar`, `floating` or `inset`. `floating` rounds the panel and gives it a border.\n`inset` pulls the page content in and rounds it instead.\n\n\n<div data-reference-block=\"block-130\"></div>\n\n\n---\n\n## Search\n\n`sidebar-input` is the input component with the sidebar sizing already applied.\n\n\n<div data-reference-block=\"block-131\"></div>\n\n\n---\n\n## Opening and closing\n\nThree things toggle the sidebar:\n\n- `sidebar-trigger`, a button you can put anywhere inside the layout\n- `sidebar-rail`, the thin strip along the sidebar edge\n- <kbd>Ctrl</kbd> + <kbd>B</kbd>, or <kbd>Cmd</kbd> + <kbd>B</kbd> on a Mac\n\nA menu button opens the sidebar as well, unless you pass `:expand-sidebar=\"false\"`.\n\nOn a screen narrower than `768px` the sidebar becomes a panel that slides in over the page. The same three things\nstill open it.\n\nStart the sidebar closed with `:default-open=\"false\"`.\n\n\n<div data-reference-block=\"block-122\"></div>\n\n\n---\n\n## Reading the sidebar state\n\nThe layout keeps the whole sidebar under one `sidebar` name. Reach for it with that receiver, the way you would call a\nhook:\n\n\n<div data-reference-block=\"block-123\"></div>\n\n\n| Name | What it holds |\n| --- | --- |\n| `sidebar.open` | The desktop state. `sidebar-layout` binds it with `x-modelable`. |\n| `sidebar.openMobile` | The mobile panel. It is never stored. |\n| `sidebar.isMobile` | True below `768px`. |\n| `sidebar.state` | `expanded` or `collapsed`. |\n| `sidebar.isOpen()` | The state of whichever panel the screen width uses. |\n| `sidebar.toggle()` | Flip the state. |\n| `sidebar.show()` | Open it. |\n| `sidebar.close()` | Close it. |\n\nThe name is the point. Alpine reads a bare name against the scopes of the element that holds the expression, so `open`\ninside a collapsible means the collapsible, not the sidebar. The sidebar wraps your whole page, so a bare name would\nsooner or later meet a component that owns the same one.\n\n---\n\n## Persisting state\n\nTo keep the sidebar open or collapsed across page loads, pass `x-persist` with a unique key. The component applies the\n`x-persist` directive to both the desktop and mobile sidebars for you.\n\n\n<div data-reference-block=\"block-124\"></div>\n\n\n---\n\n## Width\n\nThe sidebar reads three CSS variables. Set them on `sidebar-layout` to change the width for one sidebar:\n\n\n<div data-reference-block=\"block-125\"></div>\n\n\nOr set them in your CSS to change every sidebar:\n\n\n<div data-reference-block=\"block-126\"></div>\n\n\n---\n\n## Styling from your own CSS\n\nEvery part carries a `data-slot` attribute, and the sidebar carries its state. You can style any part without\ntouching the markup:\n\n<div data-reference-block=\"block-200\"></div>\n\nSee [Data attributes](/docs/0.1.0/data-attributes) for the full list.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/skeleton",
+      "title": "Skeleton",
+      "description": "Use to show a placeholder while content is loading.",
+      "body": "\n\n\n<div data-reference-block=\"block-133\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/slider",
+      "title": "Slider",
+      "description": "Lets a user choose a numeric value from a range.",
+      "body": "\n\n\n<div data-reference-block=\"block-135\"></div>\n\n\nThe slider is a styled native range input. Use the standard range attributes to define its value and bounds.\n\n\n<div data-reference-block=\"block-134\"></div>\n\n\nNative range input behavior and events remain available, including `input` and `change`.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/steps",
+      "title": "Steps",
+      "description": "Shows progress through a sequence of tasks with completed, active, and inactive states.",
+      "body": "\n\n\n<div data-reference-block=\"block-138\"></div>\n\n\n## Usage\n\nPass an array of steps and the active step to the component. Numeric values are used by default to derive the state:\nsteps before the active step are completed, the active step is highlighted, and later steps are inactive.\n\n\n<div data-reference-block=\"block-136\"></div>\n\n\n## Step data\n\nEach step accepts a `value`, `label`, optional `description`, and optional `href`. A completed step with an `href` is rendered as a link.\nUse `state` when the state does not follow the numeric order. Supported values are `completed`, `active`, and `inactive`.\n\n## Vertical steps\n\nSet `orientation` to `vertical` for a stacked layout. This works well when each step has a description or when the available width is limited.\n\n\n<div data-reference-block=\"block-139\"></div>\n\n\n\n<div data-reference-block=\"block-137\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/switch",
+      "title": "Switch",
+      "description": "A control that allows the user to toggle between checked and not checked.",
+      "body": "\n\n\n<div data-reference-block=\"block-140\"></div>\n\n\nUse `x-model` for the checked value. The component dispatches `checked-change` with `{ detail: { value } }`; the legacy `checkedChange` event remains available.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/tabs",
+      "title": "Tabs",
+      "description": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      "body": "\n\n\n<div data-reference-block=\"block-141\"></div>\n\n\nUse the named `list` slot for the tab triggers. The older `tabs-list` name remains supported.\n\n## Activation mode\n\nWhen the `activationMode` is set to `manual`, the tab must be clicked to be activated, and is not activated on focus.\n\n\n<div data-reference-block=\"block-142\"></div>\n\n\n\n<div data-reference-block=\"block-143\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/textarea",
+      "title": "Textarea",
+      "description": "Displays a form textarea or a component that looks like a textarea.",
+      "body": "\n\n\n<div data-reference-block=\"block-144\"></div>\n\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "components/tooltip",
+      "title": "Tooltip",
+      "description": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      "body": "\n\n\n<div data-reference-block=\"block-146\"></div>\n\n\n---\n\n## Silencing a tooltip\n\nPass `:disabled=\"true\"` to keep a tooltip mounted but quiet. Bind it when a tooltip only helps some of the time, such\nas a sidebar label that the reader can already see once the sidebar opens.\n\n\n<div data-reference-block=\"block-145\"></div>\n\n\nA silenced tooltip keeps its trigger and its `aria-describedby`, so nothing moves on the page when you turn it off.\n\n\n\n## Overriding Views\n\nCopy a component template into `resources/views/vendor/april` to override the embedded package view. Keep only the overrides your application needs.\n\n"
+    },
+    {
+      "slug": "data-attributes",
+      "title": "Data attributes",
+      "description": "Style any part of a component from your own CSS.",
+      "body": "\n\nEvery component marks its parts with `data-slot`, and every component that has state reports it with `data-state`.\nBoth use the same names as ShadCn, so a stylesheet written for ShadCn works here.\n\nThis means you can restyle a component without publishing it and without touching Alpine.\n\n## Slots\n\n`data-slot` names a part. A component with one element has one slot. A component built from several elements names\neach one:\n\n\n<div data-reference-block=\"block-147\"></div>\n\n\nTarget a part from your CSS:\n\n\n<div data-reference-block=\"block-148\"></div>\n\n\nOr from a Tailwind class on a parent:\n\n\n<div data-reference-block=\"block-149\"></div>\n\n\n\n<div data-reference-block=\"block-152\"></div>\n\n\n---\n\n## State\n\n`data-state` says what the component is doing. The value depends on the component:\n\n\n<div data-reference-block=\"block-150\"></div>\n\n\nTailwind can do the same with the `data-` variant:\n\n\n<div data-reference-block=\"block-151\"></div>\n\n\n---\n\n## Which components report state\n\n| Component | Attribute | Values |\n| --- | --- | --- |\n| accordion-item | `data-state` | open, closed |\n| alert | `data-state` | open, closed |\n| banner | `data-state` | open, closed |\n| date-picker | `data-state` | open, closed |\n| dialog | `data-state` | open, closed |\n| dropdown-menu | `data-state` | open, closed |\n| dropdown-menu-sub | `data-state` | open, closed |\n| popover | `data-state` | open, closed |\n| select | `data-state`, `data-disabled` | open, closed |\n| sheet | `data-state` | open, closed |\n| sidebar | `data-state`, `data-side`, `data-variant`, `data-collapsible` | expanded, collapsed |\n| switch | `data-state`, `data-disabled` | checked, unchecked |\n| tabs-trigger | `data-state` | active, inactive |\n| tabs-content | `data-state` | active, inactive |\n| tooltip | `data-state` | open, closed |\n\n\n<div data-reference-block=\"block-153\"></div>\n\n"
+    },
+    {
+      "slug": "",
+      "title": "Introduction",
+      "description": "April UI components for Laravel Go, html/template, Tailwind CSS, and Alpine.js.",
+      "body": "April UI Go brings April UI components to Laravel Go 0.3.0. Render views with Go's `html/template`, style them with Tailwind CSS 4, and keep browser interactions in Alpine.js.\n\nThis is an early POC release. The library and framework APIs can change. Livewire integration and PHP tooling are not included.\n\n## Get started\n\nFollow the [installation guide](/docs/0.1.0/installation), then open a component page to test its live preview and copy its template source.\n\n## Compose components\n\nRender a component with `{{template \"april::name\" (dict ...)}}`. Pass the main content as `Slot`. Pass auxiliary regions such as `Trigger`, `Title`, and `Description` as fields. Use `render` with a `{{define}}` block to pass markup that contains other components.\n\n## Included components\n\nThe port includes 109 component templates with Alpine interactions, attribute forwarding, Tailwind class merging, and separate editor assets. The component pages follow the original April UI documentation layout.\n\n## Original April UI\n\n[Examples](https://aprilui.dev/examples), [Blocks](https://aprilui.dev/blocks), [Customize](https://aprilui.dev/customize), and [Skuul](https://aprilui.dev/showcase/skuul) open the original PHP site's pages. Their source targets the PHP package.\n"
+    },
+    {
+      "slug": "installation",
+      "title": "Installation",
+      "description": "Install April UI Go in a Laravel Go application with html/template.",
+      "body": "April UI Go is a development port for Laravel Go 0.3.0. Use it in a Laravel Go application with `html/template` views. The API can change as the framework develops.\n\n## Requirements\n\n- Go 1.27.5 or later\n- Laravel Go `v0.3.0`\n\nThe module embeds prebuilt styles and scripts. Node.js is required only to rebuild those assets.\n\n## 1. Install the module\n\nAdd the module to an existing Laravel Go application:\n\n<div data-reference-block=\"installation-go-get\"></div>\n\nThe resulting `go.mod` entries are:\n\n<div data-reference-block=\"installation-go-mod\"></div>\n\nNo sibling checkout or npm build is required to use the published module.\n\n## 2. Register the package\n\nAdd `april.New()` to your application's package list. Keep your existing routes and application options:\n\n<div data-reference-block=\"installation-go-provider\"></div>\n\nThe package registers the `april` view namespace, the `april*` template functions, and the assets under `/vendor/april/`.\n\n## 3. Load the styles and scripts\n\nAdd these tags to your layout's `<head>`:\n\n<div data-reference-block=\"installation-go-layout\"></div>\n\nThe standalone script includes Alpine and its focus, collapse, and anchor plugins. Load it once. If your application already starts Alpine, use the ESM integration below.\n\nThe package stylesheet includes the component styles and default theme. Use your application's Tailwind CSS 4 build for additional utility classes in your own templates. Import the module's `resources/theme.css` in that build and include your application views as a Tailwind source.\n\n## 4. Render a component\n\nRender a component with `{{template \"april::name\" (dict ...)}}`. Pass plain content as `Slot`, or render a named block with `render` for nested markup:\n\n<div data-reference-block=\"installation-go-component\"></div>\n\nPass HTML attributes through `Attrs`. Tailwind class conflicts are resolved with `tailwind-merge-go`.\n\n## Nested components\n\nPass auxiliary regions such as `Trigger`, `Content`, `Title`, and `Description` as fields. Use `render` with a `{{define}}` block when a region contains other components:\n\n<div data-reference-block=\"installation-go-nested\"></div>\n\nThese are standard `html/template` calls. The port does not add Blade tags. Plain strings are escaped automatically; `template.HTML` and `render` output are trusted markup.\n\n## Optional rich text editor\n\nLoad the editor bundle **before** the standalone script, only on pages that render `april::editor`:\n\n<div data-reference-block=\"installation-go-editor\"></div>\n\nTipTap stays out of the core JavaScript bundle.\n\n## Existing Alpine applications\n\nUse `april.esm.js` instead of the standalone script if your application already starts Alpine. Resolve its URL with `vendorAsset \"april\" \"april.esm.js\"`, or copy it into your application bundle. Import `registerApril` from that ESM file. Register Alpine's focus, collapse, and anchor plugins, call `registerApril(Alpine)`, and start Alpine once. If you use the editor, also import `editor` from `dist/editor.esm.js` and register it with `Alpine.data('editor', editor)` before starting Alpine.\n\n## Build from a local checkout\n\nUse a local checkout when you change component templates or rebuild the package assets. Keep the application and library in sibling directories:\n\n<div data-reference-block=\"installation-go-clone\"></div>\n\nFor local development, point the module at your checkout with a `replace` directive:\n\n<div data-reference-block=\"installation-go-replace\"></div>\n\nRebuild package assets after changing JavaScript or styles. Restart your application after changing Go code or embedded views.\n\n## Run this documentation site\n\nKeep `april-ui-docs-go` beside `april-ui-go`. From the docs checkout:\n\n<div data-reference-block=\"installation-go-docs\"></div>\n\nCopy `.env.example` only when you do not already have a `.env` file. Open <http://127.0.0.1:8788> to test the live components.\n\n## Status and limitations\n\n- **Early POC:** the API can change as Laravel Go develops. Compatibility with later framework versions is not established.\n- **Pinned framework:** this release targets Laravel Go `v0.3.0` and Go 1.27.5 or later.\n- **JavaScript interactions:** Go renders the templates. Alpine.js handles browser state, keyboard controls, and interactive behavior.\n- **No Livewire integration:** the PHP package's Livewire bindings and server-side data-table adapter are not supported.\n- **Native `html/template` API:** use `template`, `dict`, `render`, and `define`. Blade tags are not available.\n- **No PHP tooling or Go starter kit:** Artisan publishing, update, doctor, and MCP commands belong to the PHP package.\n- **Application integration:** connect server validation and data loading yourself. Pass validation text through the `input-group` component's `Message` field.\n- **Tailwind scope:** the prebuilt stylesheet covers package components. Compile additional application utilities with your own Tailwind CSS 4 build.\n- **Class merging:** `tailwind-merge-go` resolves utility conflicts. PHP `tailwind_merge` configuration is not supported.\n- **Port coverage:** 109 templates are included. This does not guarantee complete API or visual parity with every PHP component and integration.\n\nThe port has automated render and browser checks. Treat this release as a POC to evaluate and iterate on.\nThis is an independent port, not an official Laravel package.\n"
+    },
+    {
+      "slug": "starter-kits",
+      "title": "Starter kits",
+      "description": "Start with the Go installation guide. A Go starter kit is not available yet.",
+      "body": "There is no April UI Go starter kit yet. Add the package to an existing Laravel Go application with the [installation guide](/docs/0.1.0/installation).\n\n## Test the components\n\nUse this documentation site's live previews to test the components. Each preview includes the template source that it renders.\n\n## Original PHP starter kits\n\nThe [original April UI starter kits](https://aprilui.dev/docs/1.x/starter-kits) target PHP Laravel. Their Blade and Livewire instructions do not apply to Laravel Go.\n"
+    },
+    {
+      "slug": "theming",
+      "title": "Theming",
+      "description": "Using CSS Variables for theming.",
+      "body": "\n## How Theming works\nFor now, theming works only using CSS variables, as shown below\n\n<div data-reference-block=\"block-176\"></div>\n\n---\n### Convention\n\nWe use a simple `background` and `foreground` convention for colors. The `background` variable is used for the background color of the component and the `foreground` variable is used for the text color.\n\n\n<div data-reference-block=\"block-196\"></div>\n\n\nApril UI ships with a moss and warm clay palette by default. The default light theme uses soft green surfaces, while the dark theme uses layered forest tones. You can replace any semantic token in your application's CSS after importing April UI.\n\nGiven the following CSS variables:\n\n\n<div data-reference-block=\"block-177\"></div>\n\n\nThe `background` color of the following component will be `hsl(var(--primary))` and the `foreground` color will be `hsl(var(--primary-foreground))`.\n\n\n<div data-reference-block=\"block-178\"></div>\n\n\n\n<div data-reference-block=\"block-197\"></div>\n\n\n### List of variables\n\nHere's the list of variables available for customization:\n\n<Steps>\n\n\n<div data-reference-block=\"block-179\"></div>\n\n\n\n<div data-reference-block=\"block-180\"></div>\n\n\n\n<div data-reference-block=\"block-181\"></div>\n\n\n\n<div data-reference-block=\"block-182\"></div>\n\n\n\n<div data-reference-block=\"block-183\"></div>\n\n\n\n<div data-reference-block=\"block-184\"></div>\n\n\n\n<div data-reference-block=\"block-185\"></div>\n\n\n\n<div data-reference-block=\"block-186\"></div>\n\n\n\n<div data-reference-block=\"block-187\"></div>\n\n\n\n<div data-reference-block=\"block-188\"></div>\n\n\n\n<div data-reference-block=\"block-189\"></div>\n\n\n\n<div data-reference-block=\"block-190\"></div>\n\n\n\n<div data-reference-block=\"block-191\"></div>\n\n\n\n<div data-reference-block=\"block-192\"></div>\n\n\n</Steps>\n\n### Adding new colors\n\nTo add new colors, define the channels and then map them in your `@theme` block. Both live in your CSS file.\n\n\n<div data-reference-block=\"block-193\"></div>\n\n\n### Other color formats\n\nShadCN recommends using [HSL colors](https://www.smashingmagazine.com/2021/07/hsl-colors-css/) for theming but you can also use other color formats if you prefer.\n\nSee the [Tailwind CSS documentation](https://tailwindcss.com/docs/customizing-colors#using-css-variables) for more information on using `rgb`, `rgba` or `hsl` colors.\n\n## Component overrides\n\nUse semantic tokens first. If a component needs a product-specific change, copy its template from the package’s `resources/views` directory into your application’s `resources/views/vendor/april` directory, then edit that copy:\n\n\n<div data-reference-block=\"block-194\"></div>\n\n\nApril components also expose `data-slot` attributes on their internal elements. Use these selectors for small visual\nadjustments without replacing a component:\n\n\n<div data-reference-block=\"block-195\"></div>\n\n\nThe package merges component classes with passed classes. `tailwind-merge-go` resolves conflicting Tailwind utilities. Custom PHP `tailwind_merge` configuration is not available.\n"
+    }
+  ],
+  "blocks": {
+    "block-1": {
+      "kind": "preview",
+      "name": "accordion-demo"
+    },
+    "block-2": {
+      "kind": "preview",
+      "name": "accordion-multiple-demo"
+    },
+    "block-3": {
+      "kind": "code",
+      "code": "{{template \"april::alert-dialog\" (dict \"Trigger\" (render \"example.trigger\" .) \"Content\" (render \"example.content\" .))}}\n\n{{define \"example.trigger\"}}\n{{template \"april::button\" (dict \"Slot\" \"Delete account\")}}\n{{end}}\n\n{{define \"example.alert-dialog-footer\"}}\n{{template \"april::alert-dialog-cancel\" (dict \"Slot\" \"Cancel\")}}\n{{template \"april::alert-dialog-action\" (dict \"Slot\" \"Delete\")}}\n{{end}}\n\n{{define \"example.content\"}}\n{{template \"april::alert-dialog-header\" (dict\n    \"Title\" \"Delete account?\"\n    \"Description\" \"This action cannot be undone.\")}}\n{{template \"april::alert-dialog-footer\" (dict \"Slot\" (render \"example.alert-dialog-footer\" .))}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-4": {
+      "kind": "preview",
+      "name": "alert-dialog-demo"
+    },
+    "block-5": {
+      "kind": "code",
+      "code": "{{template \"april::alert\" (dict \"Level\" \"3\" \"Title\" \"Heads up\" \"Description\" \"Your trial ends on Friday.\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-6": {
+      "kind": "preview",
+      "name": "alert-demo"
+    },
+    "block-7": {
+      "kind": "preview",
+      "name": "alert-destructive-demo"
+    },
+    "block-8": {
+      "kind": "preview",
+      "name": "alert-dismiss-demo"
+    },
+    "block-9": {
+      "kind": "preview",
+      "name": "alert-dismiss-on-timeout-demo"
+    },
+    "block-10": {
+      "kind": "preview",
+      "name": "alert-dismiss-on-intersect-timeout-demo"
+    },
+    "block-11": {
+      "kind": "code",
+      "code": "{{template \"april::aspect-ratio\" (dict \"Slot\" (render \"example.aspect-ratio\" .) \"Ratio\" \"16 / 9\")}}\n\n{{define \"example.aspect-ratio\"}}\n<img src=\"/image.jpg\" alt=\"A landscape\" class=\"h-full w-full object-cover\" />\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-12": {
+      "kind": "preview",
+      "name": "aspect-ratio-demo"
+    },
+    "block-13": {
+      "kind": "code",
+      "code": "{{template \"april::attachment\" (dict\n    \"State\" \"done\"\n    \"Media\" (render \"example.media\" .)\n    \"Content\" (render \"example.content\" .)\n    \"Actions\" (render \"example.actions\" .))}}\n\n{{define \"example.media\"}}\n<svg  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/>\n    <path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/>\n    <path d=\"M10 9H8\"/>\n    <path d=\"M16 13H8\"/>\n    <path d=\"M16 17H8\"/>\n</svg>\n{{end}}\n\n{{define \"example.content\"}}\n<p class=\"font-medium\">report.pdf</p>\n<p class=\"text-sm text-muted-foreground\">PDF · 2.4 MB</p>\n{{end}}\n\n{{define \"example.attachment-action\"}}\n<svg  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M18 6 6 18\"/>\n    <path d=\"m6 6 12 12\"/>\n</svg>\n{{end}}\n\n{{define \"example.actions\"}}\n{{template \"april::attachment-action\" (dict\n    \"Slot\" (render \"example.attachment-action\" .)\n    \"Attrs\" (dict \"aria-label\" \"Remove report\"))}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-14": {
+      "kind": "preview",
+      "name": "attachment-demo"
+    },
+    "block-15": {
+      "kind": "preview",
+      "name": "avatar-demo"
+    },
+    "block-16": {
+      "kind": "preview",
+      "name": "badge-demo"
+    },
+    "block-17": {
+      "kind": "preview",
+      "name": "badge-demo"
+    },
+    "block-18": {
+      "kind": "preview",
+      "name": "badge-secondary-demo"
+    },
+    "block-19": {
+      "kind": "preview",
+      "name": "badge-outline-demo"
+    },
+    "block-20": {
+      "kind": "preview",
+      "name": "badge-destructive-demo"
+    },
+    "block-21": {
+      "kind": "code",
+      "code": "{{template \"april::banner\" (dict\n    \"Position\" \"top\"\n    \"DisplayAfter\" \"500\"\n    \"Body\" \"Your trial ends in three days.\"\n    \"Attrs\" (dict \"dismissable\" true))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-22": {
+      "kind": "preview",
+      "name": "banner-demo"
+    },
+    "block-23": {
+      "kind": "preview",
+      "name": "breadcrumb-demo"
+    },
+    "block-24": {
+      "kind": "preview",
+      "name": "breadcrumb-custom-separator-demo"
+    },
+    "block-25": {
+      "kind": "preview",
+      "name": "breadcrumb-dropdown-demo"
+    },
+    "block-26": {
+      "kind": "preview",
+      "name": "breadcrumb-collapsed-demo"
+    },
+    "block-27": {
+      "kind": "code",
+      "code": "{{template \"april::bubble\" (dict \"Slot\" \"I will review it now.\" \"Variant\" \"secondary\" \"Align\" \"end\" \"Reactions\" \"👍\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-28": {
+      "kind": "preview",
+      "name": "bubble-demo"
+    },
+    "block-29": {
+      "kind": "code",
+      "code": "{{template \"april::button-group\" (dict\n    \"Slot\" (render \"example.button-group\" .)\n    \"Attrs\" (dict \"aria-label\" \"Actions\"))}}\n\n{{define \"example.button-group\"}}\n{{template \"april::button\" (dict \"Slot\" \"Archive\" \"Variant\" \"outline\")}}\n{{template \"april::button\" (dict \"Slot\" \"Report\" \"Variant\" \"outline\")}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-30": {
+      "kind": "preview",
+      "name": "button-group-demo"
+    },
+    "block-31": {
+      "kind": "code",
+      "code": "{{template \"april::button\" (dict \"Slot\" \"...\" \"Size\" \"icon\" \"Attrs\" (dict \"class\" \"h-7 w-7\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-32": {
+      "kind": "preview",
+      "name": "button-demo"
+    },
+    "block-33": {
+      "kind": "preview",
+      "name": "button-link-component-demo"
+    },
+    "block-34": {
+      "kind": "preview",
+      "name": "button-demo"
+    },
+    "block-35": {
+      "kind": "preview",
+      "name": "button-secondary-demo"
+    },
+    "block-36": {
+      "kind": "preview",
+      "name": "button-destructive-demo"
+    },
+    "block-37": {
+      "kind": "preview",
+      "name": "button-outline-demo"
+    },
+    "block-38": {
+      "kind": "preview",
+      "name": "button-ghost-demo"
+    },
+    "block-39": {
+      "kind": "preview",
+      "name": "button-link-demo"
+    },
+    "block-40": {
+      "kind": "preview",
+      "name": "button-demo"
+    },
+    "block-41": {
+      "kind": "preview",
+      "name": "button-icon-demo"
+    },
+    "block-42": {
+      "kind": "preview",
+      "name": "button-small-demo"
+    },
+    "block-43": {
+      "kind": "preview",
+      "name": "button-large-demo"
+    },
+    "block-44": {
+      "kind": "callout",
+      "body": "These examples use Blade Lucide icons."
+    },
+    "block-45": {
+      "kind": "code",
+      "code": "{{template \"april::calendar\" (dict\n    \"CaptionLayout\" \"dropdown\"\n    \"ShowWeekNumber\" true\n    \"ShowOutsideDays\" false\n    \"FromYear\" (docsAdd .Year -2)\n    \"ToYear\" (docsAdd .Year 2)\n    \"Attrs\" (dict \"@value-change\" \"console.log($event.detail.value)\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-46": {
+      "kind": "code",
+      "code": "{{template \"april::calendar\" (dict \"Mode\" \"multiple\" \"Max\" \"5\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-47": {
+      "kind": "code",
+      "code": "{{template \"april::calendar\" (dict \"Mode\" \"range\" \"Min\" \"3\" \"Max\" \"14\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-48": {
+      "kind": "code",
+      "code": "{{template \"april::calendar\" (dict\n    \"Disabled\" (list (dict \"dates\" (list (index .Dates \"0\") (index .Dates \"1\"))) (dict \"before\" (index .Dates \"0\")) (dict \"dayOfWeek\" (list 0 6))))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-49": {
+      "kind": "preview",
+      "name": "calendar-demo"
+    },
+    "block-50": {
+      "kind": "preview",
+      "name": "calendar-options-demo"
+    },
+    "block-51": {
+      "kind": "preview",
+      "name": "calendar-multiple-months-demo"
+    },
+    "block-52": {
+      "kind": "preview",
+      "name": "calendar-single-demo"
+    },
+    "block-53": {
+      "kind": "preview",
+      "name": "calendar-multiple-demo"
+    },
+    "block-54": {
+      "kind": "preview",
+      "name": "calendar-multiple-max-demo"
+    },
+    "block-55": {
+      "kind": "preview",
+      "name": "calendar-range-demo"
+    },
+    "block-56": {
+      "kind": "preview",
+      "name": "calendar-range-max-min-demo"
+    },
+    "block-57": {
+      "kind": "preview",
+      "name": "calendar-disabled-dates-demo"
+    },
+    "block-58": {
+      "kind": "preview",
+      "name": "calendar-disabled-range-demo"
+    },
+    "block-59": {
+      "kind": "preview",
+      "name": "calendar-disabled-day-of-week-demo"
+    },
+    "block-60": {
+      "kind": "preview",
+      "name": "calendar-disabled-multiple-demo"
+    },
+    "block-61": {
+      "kind": "callout",
+      "body": "This calendar was inspired by the **[React DayPicker](https://react-day-picker.js.org/)** and follows the same composable conventions as [shadcn/ui's calendar](https://ui.shadcn.com/docs/components/calendar)."
+    },
+    "block-62": {
+      "kind": "code",
+      "code": "{{template \"april::card\" (dict \"Level\" \"3\" \"Title\" \"Billing\" \"Content\" \"Your plan renews monthly.\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-63": {
+      "kind": "preview",
+      "name": "card-demo"
+    },
+    "block-64": {
+      "kind": "code",
+      "code": "{{template \"april::carousel\" (dict \"Slot\" (render \"example.carousel\" .))}}\n\n{{define \"example.carousel\"}}\n{{template \"april::carousel-item\" (dict \"Slot\" \"First slide\")}}\n{{template \"april::carousel-item\" (dict \"Slot\" \"Second slide\")}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-65": {
+      "kind": "preview",
+      "name": "carousel-demo"
+    },
+    "block-66": {
+      "kind": "preview",
+      "name": "chart-demo"
+    },
+    "block-67": {
+      "kind": "code",
+      "code": "{{template \"april::checkbox\" (dict \"Attrs\" (dict \"id\" \"updates\" \"name\" \"updates\" \"value\" \"1\"))}}\n{{template \"april::label\" (dict \"Slot\" \"Send me product updates\" \"Attrs\" (dict \"for\" \"updates\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-68": {
+      "kind": "preview",
+      "name": "checkbox-demo"
+    },
+    "block-69": {
+      "kind": "code",
+      "code": "{{template \"april::collapsible\" (dict \"Trigger\" (render \"example.trigger\" .) \"Content\" (render \"example.content\" .))}}\n\n{{define \"example.button\"}}\n<svg class=\"size-4\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"m7 15 5 5 5-5\"/>\n    <path d=\"m7 9 5-5 5 5\"/>\n</svg>\n{{end}}\n\n{{define \"example.trigger\"}}\n<div class=\"flex items-center justify-between gap-4\">\n    <h4 class=\"text-sm font-semibold\">Order #4189</h4>\n    {{template \"april::button\" (dict\n        \"Slot\" (render \"example.button\" .)\n        \"Variant\" \"ghost\"\n        \"Size\" \"icon\"\n        \"Attrs\" (dict \"class\" \"size-8\" \"aria-label\" \"Toggle details\"))}}\n</div>\n<div class=\"mt-2 flex items-center justify-between rounded-md border px-4 py-2 text-sm\">\n    <span class=\"text-muted-foreground\">Status</span>\n    <span class=\"font-medium\">Shipped</span>\n</div>\n{{end}}\n\n{{define \"example.content\"}}\n<div class=\"rounded-md border px-4 py-2 text-sm\">\n    <p class=\"font-medium\">Shipping address</p>\n    <p class=\"text-muted-foreground\">100 Market St, San Francisco</p>\n</div>\n<div class=\"mt-2 rounded-md border px-4 py-2 text-sm\">\n    <p class=\"font-medium\">Items</p>\n    <p class=\"text-muted-foreground\">2x Studio Headphones</p>\n</div>\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-70": {
+      "kind": "code",
+      "code": "<div x-data=\"{ detailsOpen: false }\">\n    {{template \"april::collapsible\" (dict\n        \"Trigger\" (render \"example.trigger\" .)\n        \"Content\" \"These details follow the Alpine state.\"\n        \"Attrs\" (dict \"x-model\" \"detailsOpen\"))}}\n</div>\n{{template \"april::collapsible\" (dict\n    \"Trigger\" (render \"example.trigger-2\" .)\n    \"Content\" \"These details follow the Livewire property.\")}}\n\n{{define \"example.trigger\"}}\n{{template \"april::button\" (dict \"Slot\" \"Toggle details\" \"Variant\" \"outline\")}}\n{{end}}\n\n{{define \"example.trigger-2\"}}\n{{template \"april::button\" (dict \"Slot\" \"Toggle details\")}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-71": {
+      "kind": "code",
+      "code": "{{template \"april::collapsible\" (dict \"Trigger\" $control \"Content\" $panel)}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-72": {
+      "kind": "preview",
+      "name": "collapsible-demo"
+    },
+    "block-73": {
+      "kind": "code",
+      "code": "{{template \"april::combobox\" (dict\n    \"Slot\" (render \"example.combobox\" .)\n    \"Name\" \"framework\"\n    \"Placeholder\" \"Select a framework\"\n    \"Empty\" \"No framework found.\")}}\n\n{{define \"example.combobox\"}}\n{{template \"april::combobox-option\" (dict \"Slot\" \"Laravel\" \"Value\" \"laravel\")}}\n{{template \"april::combobox-option\" (dict \"Slot\" \"Livewire\" \"Value\" \"livewire\")}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-74": {
+      "kind": "preview",
+      "name": "combobox-demo"
+    },
+    "block-75": {
+      "kind": "preview",
+      "name": "command-demo"
+    },
+    "block-76": {
+      "kind": "preview",
+      "name": "command-dialog-demo"
+    },
+    "block-77": {
+      "kind": "callout",
+      "body": "This command component was inspired by the [CMDK react component](https://cmdk.paco.me/)"
+    },
+    "block-78": {
+      "kind": "code",
+      "code": "{{template \"april::context-menu\" (dict \"Trigger\" (render \"example.trigger\" .) \"Content\" (render \"example.content\" .))}}\n\n{{define \"example.trigger\"}}\n<div class=\"p-8\">Right-click here</div>\n{{end}}\n\n{{define \"example.content\"}}\n{{template \"april::context-menu-item\" (dict \"Slot\" \"Copy\")}}\n{{template \"april::context-menu-item\" (dict \"Slot\" \"Paste\")}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-79": {
+      "kind": "preview",
+      "name": "context-menu-demo"
+    },
+    "block-80": {
+      "kind": "code",
+      "code": "{{- $columns := list\n    (dict \"key\" \"name\" \"label\" \"Name\" \"sortable\" true)\n    (dict \"key\" \"email\" \"label\" \"Email\" \"sortable\" true)\n    (dict \"key\" \"status\" \"label\" \"Status\")}}\n{{template \"april::data-table\" (dict\n    \"Data\" .Users\n    \"Columns\" $columns\n    \"Searchable\" true\n    \"Selectable\" true\n    \"Paginated\" true\n    \"Actions\" (render \"example.actions\" .)\n    \"CellSlots\" (dict \"status\" (render \"example.status\" .)))}}\n\n{{define \"example.status\"}}\n{{template \"april::badge\" (dict \"Variant\" \"secondary\" \"Attrs\" (dict \"x-text\" \"row.status\"))}}\n{{end}}\n\n{{define \"example.actions\"}}\n{{template \"april::button\" (dict \"Size\" \"sm\" \"Variant\" \"ghost\" \"Attrs\" (dict \"x-text\" \"`Edit ${row.name}`\"))}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-81": {
+      "kind": "preview",
+      "name": "data-table-demo"
+    },
+    "block-82": {
+      "kind": "preview",
+      "name": "date-picker-demo"
+    },
+    "block-83": {
+      "kind": "callout",
+      "body": "When in `range` mode, the names of the `from`/`to` hidden inputs are made by concatenating the name attribute with `['from']`/`['to']`. For example, if the name is `example`, the input names are `example['from']` and `example['to']`.\n\nYou can override the default names of the `from`, and 'to' attribute by including the `from-name` and `to-name` respectively"
+    },
+    "block-84": {
+      "kind": "code",
+      "code": "{{template \"april::dialog-header\" (dict\n    \"Level\" \"3\"\n    \"Title\" \"Delete this file\"\n    \"Description\" \"This cannot be undone.\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-85": {
+      "kind": "preview",
+      "name": "dialog-demo"
+    },
+    "block-86": {
+      "kind": "preview",
+      "name": "dialog-custom-close-demo"
+    },
+    "block-87": {
+      "kind": "preview",
+      "name": "dialog-teleport-demo"
+    },
+    "block-88": {
+      "kind": "preview",
+      "name": "dropdown-menu-demo"
+    },
+    "block-89": {
+      "kind": "preview",
+      "name": "dropdown-menu-teleport-demo"
+    },
+    "block-90": {
+      "kind": "code",
+      "code": "{{template \"april::editor\" (dict\n    \"Name\" \"message\"\n    \"Placeholder\" \"Write a message...\"\n    \"Bold\" true\n    \"Italic\" true\n    \"Heading\" true\n    \"BulletList\" true\n    \"OrderedList\" true\n    \"Link\" true\n    \"Undo\" true\n    \"Redo\" true)}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-91": {
+      "kind": "code",
+      "code": "{{template \"april::editor\" (dict \"Buttons\" (list \"bold\" \"italic\" \"bullet-list\" \"undo\" \"redo\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-92": {
+      "kind": "code",
+      "code": "{{template \"april::editor\" (dict \"Buttons\" (list \"bold\" \"italic\") \"Italic\" false)}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-93": {
+      "kind": "preview",
+      "name": "editor-demo"
+    },
+    "block-94": {
+      "kind": "code",
+      "code": "{{template \"april::input-group\" (dict\n    \"Name\" \"email\"\n    \"Label\" \"Email address\"\n    \"Attrs\" (dict \"id\" \"email\" \"type\" \"email\" \"placeholder\" \"you@example.com\" \"required\" true))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-95": {
+      "kind": "preview",
+      "name": "input-group-demo"
+    },
+    "block-96": {
+      "kind": "preview",
+      "name": "input-demo"
+    },
+    "block-97": {
+      "kind": "preview",
+      "name": "input-file-demo"
+    },
+    "block-98": {
+      "kind": "preview",
+      "name": "input-disabled-demo"
+    },
+    "block-99": {
+      "kind": "preview",
+      "name": "input-checkbox-demo"
+    },
+    "block-100": {
+      "kind": "preview",
+      "name": "input-with-label-demo"
+    },
+    "block-101": {
+      "kind": "preview",
+      "name": "input-with-button-demo"
+    },
+    "block-102": {
+      "kind": "preview",
+      "name": "label-demo"
+    },
+    "block-103": {
+      "kind": "code",
+      "code": "{{template \"april::loading-spinner\" (dict)}}\n{{template \"april::loading-spinner\" (dict \"Attrs\" (dict \"size\" \"lg\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-104": {
+      "kind": "preview",
+      "name": "loading-spinner-demo"
+    },
+    "block-105": {
+      "kind": "code",
+      "code": "{{template \"april::native-select\" (dict\n    \"Slot\" (render \"example.native-select\" .)\n    \"Attrs\" (dict \"name\" \"fruit\" \"aria-label\" \"Fruit\"))}}\n\n{{define \"example.native-select\"}}\n<option value=\"apple\">Apple</option>\n<option value=\"banana\">Banana</option>\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-106": {
+      "kind": "preview",
+      "name": "native-select-demo"
+    },
+    "block-107": {
+      "kind": "preview",
+      "name": "popover-demo"
+    },
+    "block-108": {
+      "kind": "preview",
+      "name": "popover-teleport-demo"
+    },
+    "block-109": {
+      "kind": "preview",
+      "name": "select-demo"
+    },
+    "block-110": {
+      "kind": "preview",
+      "name": "select-multiple-demo"
+    },
+    "block-111": {
+      "kind": "preview",
+      "name": "select-option-demo"
+    },
+    "block-112": {
+      "kind": "preview",
+      "name": "native-select-demo"
+    },
+    "block-113": {
+      "kind": "code",
+      "code": "{{template \"april::separator\" (dict)}}\n{{template \"april::separator\" (dict \"Orientation\" \"vertical\" \"Attrs\" (dict \"class\" \"h-6\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-114": {
+      "kind": "preview",
+      "name": "separator-demo"
+    },
+    "block-115": {
+      "kind": "code",
+      "code": "{{template \"april::sheet-header\" (dict \"Level\" \"3\" \"Title\" \"Menu\" \"Description\" \"Go to a section.\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-116": {
+      "kind": "preview",
+      "name": "sheet-demo"
+    },
+    "block-117": {
+      "kind": "preview",
+      "name": "sheet-side-demo"
+    },
+    "block-118": {
+      "kind": "code",
+      "code": "{{template \"april::sidebar-layout\" (dict \"Slot\" (render \"example.layout\" .))}}\n\n{{define \"example.layout\"}}\n{{template \"april::sidebar\" (dict\n    \"Header\" \"...\"\n    \"Content\" (render \"example.content\" .)\n    \"Footer\" \"...\"\n    \"Slot\" (render \"example.rail\" .))}}\n{{template \"april::sidebar-inset\" (dict \"Slot\" (render \"example.inset\" .))}}\n{{end}}\n\n{{define \"example.rail\"}}\n{{template \"april::sidebar-rail\" (dict)}}\n{{end}}\n\n{{define \"example.inset\"}}\n{{template \"april::sidebar-trigger\" (dict)}}\n{{.Body}}\n{{end}}\n\n{{define \"example.content\"}}\n{{template \"april::sidebar-group\" (dict \"Slot\" (render \"example.group\" .))}}\n{{end}}\n\n{{define \"example.group\"}}\n{{template \"april::sidebar-group-label\" (dict \"Slot\" \"Platform\")}}\n{{template \"april::sidebar-group-content\" (dict \"Slot\" (render \"example.menu\" .))}}\n{{end}}\n\n{{define \"example.menu\"}}\n{{template \"april::sidebar-menu\" (dict \"Slot\" (render \"example.item\" .))}}\n{{end}}\n\n{{define \"example.item\"}}\n{{template \"april::sidebar-menu-item\" (dict \"Slot\" (render \"example.link\" .))}}\n{{end}}\n\n{{define \"example.link\"}}\n{{template \"april::sidebar-menu-button-link\" (dict \"Slot\" \"Inbox\" \"Attrs\" (dict \"href\" \"/inbox\"))}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": "layout.blade.php"
+    },
+    "block-119": {
+      "kind": "code",
+      "code": "{{template \"april::collapsible\" (dict \"Trigger\" (render \"example.trigger\" .) \"Content\" \"...\")}}\n\n{{define \"example.sidebar-menu-button\"}}\n<svg  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"/>\n    <path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"/>\n    <path d=\"M12 4v6\"/>\n    <path d=\"M2 18h20\"/>\n</svg>\n<span>Boarding</span>\n{{end}}\n\n{{define \"example.trigger\"}}\n{{template \"april::sidebar-menu-button\" (dict\n    \"Slot\" (render \"example.sidebar-menu-button\" .)\n    \"Attrs\" (dict \"tooltip\" \"Boarding\"))}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-120": {
+      "kind": "code",
+      "code": "{{template \"april::sidebar\" (dict \"Slot\" \"...\" \"Collapsible\" \"icon\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-121": {
+      "kind": "code",
+      "code": "{{template \"april::sidebar\" (dict \"Slot\" \"...\" \"Collapsible\" \"none\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-122": {
+      "kind": "code",
+      "code": "{{template \"april::sidebar-layout\" (dict \"Slot\" \"...\" \"DefaultOpen\" false)}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-123": {
+      "kind": "code",
+      "code": "<button type=\"button\" x-on:click=\"sidebar.toggle()\">Toggle</button>\n<span x-show=\"sidebar.state === 'collapsed'\">Icons only</span>\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-124": {
+      "kind": "code",
+      "code": "{{template \"april::sidebar\" (dict \"Slot\" \"...\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-125": {
+      "kind": "code",
+      "code": "{{template \"april::sidebar-layout\" (dict \"Slot\" \"...\" \"Width\" \"20rem\" \"WidthIcon\" \"4rem\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-126": {
+      "kind": "code",
+      "code": ":root {\n    --sidebar-width: 16rem;\n    --sidebar-width-icon: 3rem;\n    --sidebar-width-mobile: 18rem;\n}",
+      "language": "css",
+      "title": "app.css"
+    },
+    "block-127": {
+      "kind": "preview",
+      "name": "sidebar-demo"
+    },
+    "block-128": {
+      "kind": "preview",
+      "name": "sidebar-collapsible-icon-demo"
+    },
+    "block-129": {
+      "kind": "preview",
+      "name": "sidebar-side-demo"
+    },
+    "block-130": {
+      "kind": "preview",
+      "name": "sidebar-variant-demo"
+    },
+    "block-131": {
+      "kind": "preview",
+      "name": "sidebar-search-demo"
+    },
+    "block-132": {
+      "kind": "callout",
+      "body": "`sidebar-menu-action` is hidden until you hover the row when you pass `:show-on-hover=\"true\"`."
+    },
+    "block-133": {
+      "kind": "preview",
+      "name": "skeleton-demo"
+    },
+    "block-134": {
+      "kind": "code",
+      "code": "{{template \"april::slider\" (dict\n    \"Attrs\" (dict \"name\" \"volume\" \"aria-label\" \"Volume\" \"min\" \"0\" \"max\" \"100\" \"step\" \"5\" \"value\" \"60\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-135": {
+      "kind": "preview",
+      "name": "slider-demo"
+    },
+    "block-136": {
+      "kind": "code",
+      "code": "{{- $steps := list\n    (dict \"value\" 1 \"label\" \"Account\")\n    (dict \"value\" 2 \"label\" \"Profile\")\n    (dict \"value\" 3 \"label\" \"Review\")}}\n{{template \"april::steps\" (dict \"Items\" $steps \"Current\" \"2\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-137": {
+      "kind": "code",
+      "code": "{{template \"april::steps\" (dict \"Orientation\" \"vertical\" \"Items\" $steps \"Current\" \"2\")}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-138": {
+      "kind": "preview",
+      "name": "steps-demo"
+    },
+    "block-139": {
+      "kind": "preview",
+      "name": "steps-vertical-demo"
+    },
+    "block-140": {
+      "kind": "preview",
+      "name": "switch-demo"
+    },
+    "block-141": {
+      "kind": "preview",
+      "name": "tabs-demo"
+    },
+    "block-142": {
+      "kind": "preview",
+      "name": "tabs-manual-demo"
+    },
+    "block-143": {
+      "kind": "callout",
+      "body": "`default-value` and `activation-mode` now work as well as `defaultValue` and `activationMode`. The kebab case names\nused to be ignored. Both spellings do the same thing, so nothing you already wrote needs changing."
+    },
+    "block-144": {
+      "kind": "preview",
+      "name": "textarea-demo"
+    },
+    "block-145": {
+      "kind": "code",
+      "code": "{{template \"april::tooltip\" (dict\n    \"Trigger\" \"...\"\n    \"Content\" \"Boarding\"\n    \"Attrs\" (dict \"x-effect\" \"tooltipDisabled = sidebar.state !== 'collapsed'\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-146": {
+      "kind": "preview",
+      "name": "tooltip-demo"
+    },
+    "block-147": {
+      "kind": "code",
+      "code": "<div data-slot=\"card\">\n    <div data-slot=\"card-header\">\n        <h2 data-slot=\"card-title\">Billing</h2>\n        <p data-slot=\"card-description\">Your plan renews monthly.</p>\n    </div>\n    <div data-slot=\"card-content\">...</div>\n    <div data-slot=\"card-footer\">...</div>\n</div>",
+      "language": "html",
+      "title": "Rendered card"
+    },
+    "block-148": {
+      "kind": "code",
+      "code": "[data-slot=\"card-title\"] {\n    letter-spacing: -0.02em;\n}",
+      "language": "css",
+      "title": "app.css"
+    },
+    "block-149": {
+      "kind": "code",
+      "code": "{{template \"april::card\" (dict \"Slot\" \"...\" \"Attrs\" (dict \"class\" \"[&_[data-slot=card-title]]:text-primary\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-150": {
+      "kind": "code",
+      "code": "<!-- Anything that opens -->\ndata-state=\"open\" | data-state=\"closed\"\n\n<!-- Switch -->\ndata-state=\"checked\" | data-state=\"unchecked\"\n\n<!-- Tabs -->\ndata-state=\"active\" | data-state=\"inactive\"\n\n<!-- Sidebar -->\ndata-state=\"expanded\" | data-state=\"collapsed\"",
+      "language": "html",
+      "title": ""
+    },
+    "block-151": {
+      "kind": "code",
+      "code": "{{template \"april::switch\" (dict \"Attrs\" (dict \"class\" \"data-[state=checked]:ring-2\"))}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-152": {
+      "kind": "callout",
+      "body": "When a component wraps another one, the outer name wins. `sidebar-input` renders an input with\n`data-slot=\"sidebar-input\"`, not `data-slot=\"input\"`."
+    },
+    "block-153": {
+      "kind": "callout",
+      "body": "Animation classes such as `animate-in` and `slide-in-from-right` are not part of Tailwind. If you want them, install\n[tw-animate-css](https://github.com/Wombosvideo/tw-animate-css). Without it those classes produce no CSS. The\ncomponents animate with Alpine transitions either way."
+    },
+    "block-176": {
+      "kind": "code",
+      "code": "<div class=\"bg-background text-foreground\"></div>",
+      "language": "html",
+      "title": ""
+    },
+    "block-177": {
+      "kind": "code",
+      "code": "--primary: 222.2 47.4% 11.2%;\n--primary-foreground: 210 40% 98%;",
+      "language": "css",
+      "title": "app.css"
+    },
+    "block-178": {
+      "kind": "code",
+      "code": "<div class=\"bg-primary text-primary-foreground\">Hello</div>",
+      "language": "html",
+      "title": ""
+    },
+    "block-179": {
+      "kind": "code",
+      "code": "...etc\" language=\"css\">\n--background: 105 20% 93%;\n--foreground: 145 18% 13%;\n",
+      "language": "go-html-template",
+      "title": "Default background color of <body/"
+    },
+    "block-180": {
+      "kind": "code",
+      "code": "--muted: 100 15% 87%;\n--muted-foreground: 145 8% 36%;",
+      "language": "css",
+      "title": "Muted backgrounds such as in switch"
+    },
+    "block-181": {
+      "kind": "code",
+      "code": "--card: 95 14% 97%;\n--card-foreground: 145 18% 13%;",
+      "language": "css",
+      "title": "Background color for the card component"
+    },
+    "block-182": {
+      "kind": "code",
+      "code": "--popover: 95 14% 98%;\n--popover-foreground: 145 18% 13%;",
+      "language": "css",
+      "title": "Background color for popovers such as dropdown menu and popover"
+    },
+    "block-183": {
+      "kind": "code",
+      "code": "--border: 100 10% 79%;",
+      "language": "css",
+      "title": "Default border color"
+    },
+    "block-184": {
+      "kind": "code",
+      "code": "--input: 100 10% 79%;",
+      "language": "css",
+      "title": "Border color for inputs such as input, select, textarea"
+    },
+    "block-185": {
+      "kind": "code",
+      "code": "--primary: 28 38% 74%;\n--primary-foreground: 28 38% 16%;",
+      "language": "css",
+      "title": "Primary colors for button"
+    },
+    "block-186": {
+      "kind": "code",
+      "code": "--secondary: 100 15% 87%;\n--secondary-foreground: 145 18% 13%;",
+      "language": "css",
+      "title": "Secondary colors for button"
+    },
+    "block-187": {
+      "kind": "code",
+      "code": "--accent: 30 20% 86%;\n--accent-foreground: 145 18% 13%;",
+      "language": "css",
+      "title": "Used for accents such as hover effects on dropdown menu items, select item...etc"
+    },
+    "block-188": {
+      "kind": "code",
+      "code": "--destructive: 0 100% 50%;\n--destructive-foreground: 210 40% 98%;",
+      "language": "css",
+      "title": "Used for destructive actions such as destructive buttons"
+    },
+    "block-189": {
+      "kind": "code",
+      "code": "--ring: 28 38% 74%;",
+      "language": "css",
+      "title": "Used for focus ring-3"
+    },
+    "block-190": {
+      "kind": "code",
+      "code": "--radius: 0.5rem;",
+      "language": "css",
+      "title": "Border radius for card, input and buttons"
+    },
+    "block-191": {
+      "kind": "code",
+      "code": "--sidebar-background: 100 16% 89%;\n--sidebar-foreground: 145 18% 13%;\n--sidebar-primary: 28 38% 74%;\n--sidebar-primary-foreground: 35 25% 12%;\n--sidebar-accent: 100 15% 84%;\n--sidebar-accent-foreground: 145 18% 13%;\n--sidebar-border: 100 10% 79%;\n--sidebar-ring: 28 38% 74%;",
+      "language": "css",
+      "title": "Colors for the sidebar component"
+    },
+    "block-192": {
+      "kind": "code",
+      "code": "--sidebar-width: 16rem;\n--sidebar-width-icon: 3rem;\n--sidebar-width-mobile: 18rem;",
+      "language": "css",
+      "title": "Widths for the sidebar component"
+    },
+    "block-193": {
+      "kind": "code",
+      "code": ":root {\n  --warning: 38 92% 50%;\n  --warning-foreground: 48 96% 89%;\n}\n\n.dark {\n  --warning: 48 96% 89%;\n  --warning-foreground: 38 92% 50%;\n}\n\n@theme {\n  --color-warning: hsl(var(--warning));\n  --color-warning-foreground: hsl(var(--warning-foreground));\n}",
+      "language": "css",
+      "title": "app.css"
+    },
+    "block-194": {
+      "kind": "code",
+      "code": "mkdir -p resources/views/vendor/april\ncp ../april-ui-go/resources/views/button.html resources/views/vendor/april/button.html\n",
+      "language": "bash",
+      "title": ""
+    },
+    "block-195": {
+      "kind": "code",
+      "code": "[data-slot=\"button\"] {\n  letter-spacing: 0.01em;\n}",
+      "language": "css",
+      "title": "app.css"
+    },
+    "block-196": {
+      "kind": "callout",
+      "body": "The `background` suffix is omitted when the variable is used for the background color of the component."
+    },
+    "block-197": {
+      "kind": "callout",
+      "body": "**CSS variables must be defined without color space function**. See the [Tailwind CSS documentation](https://tailwindcss.com/docs/customizing-colors#using-css-variables) for more information."
+    },
+    "block-198": {
+      "kind": "code",
+      "code": "{{- $data := list\n    (dict \"month\" \"Jan\" \"desktop\" 186 \"mobile\" 80)\n    (dict \"month\" \"Feb\" \"desktop\" 305 \"mobile\" 200)}}\n{{- $config := dict\n    \"desktop\" (dict \"label\" \"Desktop\" \"color\" \"var(--chart-1)\")\n    \"mobile\" (dict \"label\" \"Mobile\" \"color\" \"var(--chart-2)\")}}\n{{template \"april::chart\" (dict\n    \"Label\" \"Monthly visitors\"\n    \"Data\" $data\n    \"Config\" $config\n    \"XKey\" \"month\"\n    \"Header\" (render \"example.header\" .))}}\n\n{{define \"example.header\"}}\n<h3>Monthly visitors</h3>\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-199": {
+      "kind": "code",
+      "code": "{{template \"april::collapsible\" (dict \"Trigger\" (render \"example.trigger\" .) \"Content\" (render \"example.content\" .))}}\n\n{{define \"example.trigger\"}}\n{{template \"april::button\" (dict \"Slot\" \"Project details\" \"Variant\" \"ghost\")}}\n{{end}}\n\n{{define \"example.trigger-2\"}}\n{{template \"april::button\" (dict \"Slot\" \"Advanced details\" \"Variant\" \"ghost\")}}\n{{end}}\n\n{{define \"example.content\"}}\n<p>Project description.</p>\n{{template \"april::collapsible\" (dict\n    \"Trigger\" (render \"example.trigger-2\" .)\n    \"Content\" \"Advanced project settings.\")}}\n{{end}}\n",
+      "language": "go-html-template",
+      "title": ""
+    },
+    "block-200": {
+      "kind": "code",
+      "code": "/* The menu button of the current page */\n[data-slot=\"sidebar-menu-button\"][data-active=\"true\"] {\nfont-weight: 600;\n}\n/* Only while the sidebar is collapsed */\n[data-slot=\"sidebar\"][data-state=\"collapsed\"] [data-slot=\"sidebar-header\"] {\njustify-content: center;\n}\n",
+      "language": "go-html-template",
+      "title": "app.css"
+    },
+    "installation-go-get": {
+      "kind": "code",
+      "language": "bash",
+      "title": "",
+      "code": "go get github.com/yungifez/april-ui-go\n"
+    },
+    "installation-go-mod": {
+      "kind": "code",
+      "language": "text",
+      "title": "go.mod",
+      "code": "require (\n    github.com/yungifez/april-ui-go v0.1.0\n    go.laravel.com v0.3.0\n)\n"
+    },
+    "installation-go-provider": {
+      "kind": "code",
+      "language": "go",
+      "title": "bootstrap/app.go",
+      "code": "package bootstrap\n\nimport (\n    laravel \"go.laravel.com\"\n\n    april \"github.com/yungifez/april-ui-go\"\n)\n\nfunc Options() laravel.Options {\n    return laravel.Options{\n        Packages: []laravel.Package{april.New()},\n        // Keep the rest of your application options here.\n    }\n}\n"
+    },
+    "installation-go-layout": {
+      "kind": "code",
+      "language": "go-html-template",
+      "title": "",
+      "code": "<link rel=\"stylesheet\" href=\"{{vendorAsset \"april\" \"april.css\"}}\">\n<script defer src=\"{{vendorAsset \"april\" \"april.js\"}}\"></script>\n"
+    },
+    "installation-go-component": {
+      "kind": "code",
+      "language": "go-html-template",
+      "title": "",
+      "code": "{{template \"april::button\" (dict \"Slot\" \"Save changes\")}}\n\n{{template \"april::button\" (dict\n    \"Slot\" (render \"profile.delete\" .)\n    \"Variant\" \"destructive\"\n    \"Attrs\" (dict \"type\" \"submit\" \"class\" \"w-full\"))}}\n\n{{define \"profile.delete\"}}\n<svg class=\"size-4\" aria-hidden=\"true\"><!-- icon --></svg>\nDelete account\n{{end}}\n"
+    },
+    "installation-go-nested": {
+      "kind": "code",
+      "language": "go-html-template",
+      "title": "",
+      "code": "{{template \"april::dialog\" (dict\n    \"Trigger\" (render \"profile.trigger\" .)\n    \"Content\" (render \"profile.content\" .))}}\n\n{{define \"profile.trigger\"}}\n{{template \"april::button\" (dict \"Slot\" \"Edit profile\" \"Variant\" \"outline\")}}\n{{end}}\n\n{{define \"profile.content\"}}\n{{template \"april::dialog-header\" (dict \"Title\" \"Edit profile\" \"Description\" \"Update your public details.\")}}\n{{template \"april::input\" (dict \"Attrs\" (dict \"name\" \"name\" \"value\" .Name))}}\n{{end}}\n"
+    },
+    "installation-go-editor": {
+      "kind": "code",
+      "language": "go-html-template",
+      "title": "",
+      "code": "<script defer src=\"{{vendorAsset \"april\" \"editor.js\"}}\"></script>\n<script defer src=\"{{vendorAsset \"april\" \"april.js\"}}\"></script>\n"
+    },
+    "installation-go-clone": {
+      "kind": "code",
+      "language": "bash",
+      "title": "",
+      "code": "git clone https://github.com/yungifez/april-ui-go.git\ncd april-ui-go\nnpm ci\nnpm run build\n"
+    },
+    "installation-go-replace": {
+      "kind": "code",
+      "language": "text",
+      "title": "go.mod",
+      "code": "replace github.com/yungifez/april-ui-go => ../april-ui-go\n"
+    },
+    "installation-go-docs": {
+      "kind": "code",
+      "language": "bash",
+      "title": "",
+      "code": "npm ci\nnpm run build\ncp .env.example .env\ngo run . key:generate\ngo run . serve --host 127.0.0.1 --port 8788\n"
+    }
+  }
+}

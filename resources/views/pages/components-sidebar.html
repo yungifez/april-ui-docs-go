@@ -1,0 +1,129 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "sidebar-demo" "Preview" (render "previews.sidebar-demo" $))}}
+<p>The sidebar is not one component. It is a set of parts you put together, so you can build the layout your app needs
+instead of the one I guessed you needed.</p>
+<h2>Anatomy</h2>
+<p>Wrap everything in <code>sidebar-layout</code>. It holds the open state, so the sidebar, the trigger and the page content all
+agree on whether the sidebar is open.</p>
+{{template "docs.code-block" "block-118"}}
+<p>A menu button opens the sidebar when you click it. This is safe inside another component, because the button reaches
+the sidebar by name: a submenu trigger opens the sidebar and its own children on the same click. Pass
+<code>:expand-sidebar=&quot;false&quot;</code> when a button must leave the sidebar alone:</p>
+{{template "docs.code-block" "block-119"}}
+{{template "april::alert" (dict "Description" (render "page.callout-1" $) "Attrs" (dict "class" "my-2"))}}
+<hr>
+<h2>Collapsible</h2>
+<p>The <code>collapsible</code> attribute decides what happens when the sidebar closes. It takes three values.</p>
+<h3>Offcanvas</h3>
+<p>The default. The sidebar slides off the screen.</p>
+{{template "docs.preview" (dict "Name" "sidebar-collapsible-icon-demo" "Preview" (render "previews.sidebar-collapsible-icon-demo" $))}}
+<hr>
+<h3>Icon</h3>
+<p>The sidebar shrinks to icon width and keeps the icons visible. Labels, badges, actions and submenus hide themselves.</p>
+{{template "docs.code-block" "block-120"}}
+<hr>
+<h3>None</h3>
+<p>The sidebar never collapses. Use it when you want a plain, always open panel.</p>
+{{template "docs.code-block" "block-121"}}
+<hr>
+<h2>Side</h2>
+<p>Use the <code>side</code> attribute to put the sidebar on the right. The border, the rail and the mobile panel all follow.</p>
+{{template "docs.preview" (dict "Name" "sidebar-side-demo" "Preview" (render "previews.sidebar-side-demo" $))}}
+<hr>
+<h2>Variants</h2>
+<p>The <code>variant</code> attribute takes <code>sidebar</code>, <code>floating</code> or <code>inset</code>. <code>floating</code> rounds the panel and gives it a border.
+<code>inset</code> pulls the page content in and rounds it instead.</p>
+{{template "docs.preview" (dict "Name" "sidebar-variant-demo" "Preview" (render "previews.sidebar-variant-demo" $))}}
+<hr>
+<h2>Search</h2>
+<p><code>sidebar-input</code> is the input component with the sidebar sizing already applied.</p>
+{{template "docs.preview" (dict "Name" "sidebar-search-demo" "Preview" (render "previews.sidebar-search-demo" $))}}
+<hr>
+<h2>Opening and closing</h2>
+<p>Three things toggle the sidebar:</p>
+<ul>
+<li><code>sidebar-trigger</code>, a button you can put anywhere inside the layout</li>
+<li><code>sidebar-rail</code>, the thin strip along the sidebar edge</li>
+<li><kbd>Ctrl</kbd> + <kbd>B</kbd>, or <kbd>Cmd</kbd> + <kbd>B</kbd> on a Mac</li>
+</ul>
+<p>A menu button opens the sidebar as well, unless you pass <code>:expand-sidebar=&quot;false&quot;</code>.</p>
+<p>On a screen narrower than <code>768px</code> the sidebar becomes a panel that slides in over the page. The same three things
+still open it.</p>
+<p>Start the sidebar closed with <code>:default-open=&quot;false&quot;</code>.</p>
+{{template "docs.code-block" "block-122"}}
+<hr>
+<h2>Reading the sidebar state</h2>
+<p>The layout keeps the whole sidebar under one <code>sidebar</code> name. Reach for it with that receiver, the way you would call a
+hook:</p>
+{{template "docs.code-block" "block-123"}}
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sidebar.open</code></td>
+<td>The desktop state. <code>sidebar-layout</code> binds it with <code>x-modelable</code>.</td>
+</tr>
+<tr>
+<td><code>sidebar.openMobile</code></td>
+<td>The mobile panel. It is never stored.</td>
+</tr>
+<tr>
+<td><code>sidebar.isMobile</code></td>
+<td>True below <code>768px</code>.</td>
+</tr>
+<tr>
+<td><code>sidebar.state</code></td>
+<td><code>expanded</code> or <code>collapsed</code>.</td>
+</tr>
+<tr>
+<td><code>sidebar.isOpen()</code></td>
+<td>The state of whichever panel the screen width uses.</td>
+</tr>
+<tr>
+<td><code>sidebar.toggle()</code></td>
+<td>Flip the state.</td>
+</tr>
+<tr>
+<td><code>sidebar.show()</code></td>
+<td>Open it.</td>
+</tr>
+<tr>
+<td><code>sidebar.close()</code></td>
+<td>Close it.</td>
+</tr>
+</tbody>
+</table>
+<p>The name is the point. Alpine reads a bare name against the scopes of the element that holds the expression, so <code>open</code>
+inside a collapsible means the collapsible, not the sidebar. The sidebar wraps your whole page, so a bare name would
+sooner or later meet a component that owns the same one.</p>
+<hr>
+<h2>Persisting state</h2>
+<p>To keep the sidebar open or collapsed across page loads, pass <code>x-persist</code> with a unique key. The component applies the
+<code>x-persist</code> directive to both the desktop and mobile sidebars for you.</p>
+{{template "docs.code-block" "block-124"}}
+<hr>
+<h2>Width</h2>
+<p>The sidebar reads three CSS variables. Set them on <code>sidebar-layout</code> to change the width for one sidebar:</p>
+{{template "docs.code-block" "block-125"}}
+<p>Or set them in your CSS to change every sidebar:</p>
+{{template "docs.code-block" "block-126"}}
+<hr>
+<h2>Styling from your own CSS</h2>
+<p>Every part carries a <code>data-slot</code> attribute, and the sidebar carries its state. You can style any part without
+touching the markup:</p>
+{{template "docs.code-block" "block-200"}}
+<p>See <a href="/docs/0.1.0/data-attributes">Data attributes</a> for the full list.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}
+
+{{define "page.callout-1"}}<p><code>sidebar-menu-action</code> is hidden until you hover the row when you pass <code>:show-on-hover=&quot;true&quot;</code>.</p>
+{{end}}

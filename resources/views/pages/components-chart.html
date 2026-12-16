@@ -1,0 +1,12 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "chart-demo" "Preview" (render "previews.chart-demo" $))}}
+<p>Charts follow shadcn's data/config model. <code>data</code> holds the values while <code>config</code> holds labels and colors. The chart draws a grid, axes, legend, and hover or keyboard tooltip without a JavaScript chart dependency.</p>
+{{template "docs.code-block" "block-198"}}
+<p>Set <code>type=&quot;line&quot;</code> or <code>type=&quot;area&quot;</code> to change the chart geometry. The default is <code>bar</code>. The five theme-aware color tokens are <code>var(--chart-1)</code> through <code>var(--chart-5)</code>.</p>
+<p>Use the left and right arrow keys while the chart is focused to inspect each data point. The existing <code>chart-bar</code> component remains available as a static fallback when you do not pass <code>data</code>.</p>
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

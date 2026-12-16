@@ -1,0 +1,18 @@
+{{template "layout" .}}
+
+{{define "content"}}
+{{template "docs.preview" (dict "Name" "input-demo" "Preview" (render "previews.input-demo" $))}}
+<h2>File</h2>
+{{template "docs.preview" (dict "Name" "input-file-demo" "Preview" (render "previews.input-file-demo" $))}}
+<h2>Disabled</h2>
+{{template "docs.preview" (dict "Name" "input-disabled-demo" "Preview" (render "previews.input-disabled-demo" $))}}
+<h2>Checkbox (and radio)</h2>
+{{template "docs.preview" (dict "Name" "input-checkbox-demo" "Preview" (render "previews.input-checkbox-demo" $))}}
+<h2>With label component</h2>
+{{template "docs.preview" (dict "Name" "input-with-label-demo" "Preview" (render "previews.input-with-label-demo" $))}}
+<h2>With button component</h2>
+{{template "docs.preview" (dict "Name" "input-with-button-demo" "Preview" (render "previews.input-with-button-demo" $))}}
+<h2>Overriding Views</h2>
+<p>Copy a component template into <code>resources/views/vendor/april</code> to override the embedded package view. Keep only the overrides your application needs.</p>
+
+{{end}}

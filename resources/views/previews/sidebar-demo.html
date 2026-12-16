@@ -1,0 +1,386 @@
+{{template "april::sidebar-layout" (dict
+    "Slot" (render "sidebar-demo.sidebar-layout" .)
+    "Attrs" (dict "class" "w-full min-w-0 flex-nowrap"))}}
+
+{{define "sidebar-demo.button"}}
+<span class="flex min-w-0 items-center gap-2">
+    <span
+        class="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+        <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+            <path d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>
+            <path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>
+        </svg>
+    </span>
+    <span class="truncate font-semibold group-data-[collapsible=icon]:hidden">Acme Inc.</span>
+</span>
+<svg class="size-4 shrink-0 group-data-[collapsible=icon]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5"/>
+    <path d="m7 9 5-5 5 5"/>
+</svg>
+{{end}}
+
+{{define "sidebar-demo.trigger"}}
+{{template "april::button" (dict
+    "Slot" (render "sidebar-demo.button" .)
+    "Variant" "ghost"
+    "Size" "none"
+    "Attrs" (dict "class" "h-10 w-full justify-between px-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"))}}
+{{end}}
+
+{{define "sidebar-demo.dropdown-menu-item"}}
+Acme Inc.
+{{template "april::dropdown-menu-shortcut" (dict "Slot" "⌘1")}}
+{{end}}
+
+{{define "sidebar-demo.dropdown-menu-item-2"}}
+Design team
+{{template "april::dropdown-menu-shortcut" (dict "Slot" "⌘2")}}
+{{end}}
+
+{{define "sidebar-demo.content"}}
+{{template "april::dropdown-menu-label" (dict "Slot" "Switch workspace")}}
+{{template "april::dropdown-menu-separator" (dict)}}
+{{template "april::dropdown-menu-item" (dict "Slot" (render "sidebar-demo.dropdown-menu-item" .))}}
+{{template "april::dropdown-menu-item" (dict "Slot" (render "sidebar-demo.dropdown-menu-item-2" .))}}
+{{template "april::dropdown-menu-separator" (dict)}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Create workspace")}}
+{{end}}
+
+{{define "sidebar-demo.header"}}
+{{template "april::dropdown-menu" (dict
+    "Trigger" (render "sidebar-demo.trigger" .)
+    "Content" (render "sidebar-demo.content" .)
+    "Attrs" (dict "x-teleport" "body" "class" "w-full"))}}
+{{template "april::sidebar-input" (dict
+    "Attrs" (dict "class" "mt-2 group-data-[collapsible=icon]:hidden" "placeholder" "Search..."))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="7" height="9" x="3" y="3" rx="1"/>
+    <rect width="7" height="5" x="14" y="3" rx="1"/>
+    <rect width="7" height="9" x="14" y="12" rx="1"/>
+    <rect width="7" height="5" x="3" y="16" rx="1"/>
+</svg>
+<span>Overview</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link" .)
+    "Active" true
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-2"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+</svg>
+<span>Inbox</span>
+{{template "april::sidebar-menu-badge" (dict "Slot" "12")}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-2"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-2" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-3"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 2v3"/>
+    <path d="M16 2v3"/>
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <path d="M3 9h18"/>
+</svg>
+<span>Calendar</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-3"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-3" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-4"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 3v16a2 2 0 0 0 2 2h16"/>
+    <path d="m19 9-5 5-4-4-3 3"/>
+</svg>
+<span>Analytics</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-4"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-4" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-5"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
+    <path d="M8 10v4"/>
+    <path d="M12 10v2"/>
+    <path d="M16 10v6"/>
+</svg>
+<span>Projects</span>
+{{template "april::sidebar-menu-badge" (dict "Slot" "8")}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-5"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-5" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-6"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+    <path d="M16 3.128a4 4 0 0 1 0 7.744"/>
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+    <circle cx="9" cy="7" r="4"/>
+</svg>
+<span>Customers</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-6"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-6" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu"}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-2" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-3" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-4" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-5" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-6" .))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-group-content"}}
+{{template "april::sidebar-menu" (dict "Slot" (render "sidebar-demo.sidebar-menu" .))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-group"}}
+{{template "april::sidebar-group-label" (dict "Slot" "Workspace")}}
+{{template "april::sidebar-group-content" (dict "Slot" (render "sidebar-demo.sidebar-group-content" .))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-7"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+    <path d="M16 3.128a4 4 0 0 1 0 7.744"/>
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+    <circle cx="9" cy="7" r="4"/>
+</svg>
+<span>Team</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-7"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-7" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-8"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+    <circle cx="12" cy="12" r="3"/>
+</svg>
+<span>Settings</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-8"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-8" .)
+    "Attrs" (dict "href" "#"))}}
+{{template "april::sidebar-menu-action" (dict
+    "Slot" "•••"
+    "ShowOnHover" true
+    "Attrs" (dict "aria-label" "Settings actions"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-9"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+    <path d="M12 17h.01"/>
+</svg>
+<span>Help center</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-9"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-9" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-10"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5h.01"/>
+    <path d="M3 12h.01"/>
+    <path d="M3 19h.01"/>
+    <path d="M8 5h13"/>
+    <path d="M8 12h13"/>
+    <path d="M8 19h13"/>
+</svg>
+<span>Activity log</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-10"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-10" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-button-link-11"}}
+<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 5H3"/>
+    <path d="M12 19H3"/>
+    <path d="M14 3v4"/>
+    <path d="M16 17v4"/>
+    <path d="M21 12h-9"/>
+    <path d="M21 19h-5"/>
+    <path d="M21 5h-7"/>
+    <path d="M8 10v4"/>
+    <path d="M8 12H3"/>
+</svg>
+<span>Preferences</span>
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-item-11"}}
+{{template "april::sidebar-menu-button-link" (dict
+    "Slot" (render "sidebar-demo.sidebar-menu-button-link-11" .)
+    "Attrs" (dict "href" "#"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-menu-2"}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-7" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-8" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-9" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-10" .))}}
+{{template "april::sidebar-menu-item" (dict "Slot" (render "sidebar-demo.sidebar-menu-item-11" .))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-group-content-2"}}
+{{template "april::sidebar-menu" (dict "Slot" (render "sidebar-demo.sidebar-menu-2" .))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar-group-2"}}
+{{template "april::sidebar-group-label" (dict "Slot" "Manage")}}
+{{template "april::sidebar-group-content" (dict "Slot" (render "sidebar-demo.sidebar-group-content-2" .))}}
+{{end}}
+
+{{define "sidebar-demo.content-2"}}
+{{template "april::sidebar-group" (dict "Slot" (render "sidebar-demo.sidebar-group" .))}}
+{{template "april::sidebar-group" (dict "Slot" (render "sidebar-demo.sidebar-group-2" .))}}
+{{end}}
+
+{{define "sidebar-demo.button-2"}}
+{{template "april::avatar" (dict "Fallback" "PD" "Attrs" (dict "size" "sm"))}}
+<span class="min-w-0 text-left group-data-[collapsible=icon]:hidden"><span
+        class="block truncate text-sm font-medium">Pedro Duarte</span><span
+        class="block truncate text-xs text-muted-foreground">pedro@example.com</span></span>
+{{end}}
+
+{{define "sidebar-demo.trigger-2"}}
+{{template "april::button" (dict
+    "Slot" (render "sidebar-demo.button-2" .)
+    "Variant" "ghost"
+    "Size" "none"
+    "Attrs" (dict "class" "h-10 w-full justify-start gap-2 px-2 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center"))}}
+{{end}}
+
+{{define "sidebar-demo.content-3"}}
+{{template "april::dropdown-menu-label" (dict "Slot" "My account")}}
+{{template "april::dropdown-menu-separator" (dict)}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Profile")}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Billing")}}
+{{template "april::dropdown-menu-item" (dict "Slot" "Sign out")}}
+{{end}}
+
+{{define "sidebar-demo.footer"}}
+{{template "april::dropdown-menu" (dict
+    "Trigger" (render "sidebar-demo.trigger-2" .)
+    "Content" (render "sidebar-demo.content-3" .)
+    "Attrs" (dict "x-teleport" "body" "class" "w-full"))}}
+{{end}}
+
+{{define "sidebar-demo.sidebar"}}
+{{template "april::sidebar-rail" (dict)}}
+{{end}}
+
+{{define "sidebar-demo.button-3"}}
+<svg class="mr-2 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14"/>
+    <path d="M12 5v14"/>
+</svg>New project
+{{end}}
+
+{{define "sidebar-demo.content-4"}}
+<div class="text-2xl font-bold">$45,231.89</div>
+<p class="text-xs text-muted-foreground">+20.1% from last month</p>
+{{end}}
+
+{{define "sidebar-demo.content-5"}}
+<div class="text-2xl font-bold">+2,350</div>
+<p class="text-xs text-muted-foreground">+180.1% from last month</p>
+{{end}}
+
+{{define "sidebar-demo.content-6"}}
+<div class="text-2xl font-bold">+12,234</div>
+<p class="text-xs text-muted-foreground">+19% from last month</p>
+{{end}}
+
+{{define "sidebar-demo.content-7"}}
+<div class="text-2xl font-bold">+573</div>
+<p class="text-xs text-muted-foreground">+201 since last hour</p>
+{{end}}
+
+{{define "sidebar-demo.sidebar-inset"}}
+<header class="flex h-14 items-center justify-between border-b px-4">
+    <div class="flex items-center gap-2">
+        {{template "april::sidebar-trigger" (dict)}}
+        <span class="text-sm text-muted-foreground">Overview</span>
+    </div>
+    {{template "april::button" (dict "Slot" (render "sidebar-demo.button-3" .) "Size" "sm")}}
+</header>
+<main class="space-y-6 p-4 lg:p-6">
+    <div>
+        <h2 class="text-2xl font-semibold tracking-tight">Good morning, Pedro</h2>
+        <p class="text-sm text-muted-foreground">Here is a summary of your workspace.</p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+        {{template "april::card" (dict
+            "Title" "Total revenue"
+            "TitleAttrs" (dict "class" "text-sm font-medium")
+            "Content" (render "sidebar-demo.content-4" .))}}
+        {{template "april::card" (dict
+            "Title" "Subscriptions"
+            "TitleAttrs" (dict "class" "text-sm font-medium")
+            "Content" (render "sidebar-demo.content-5" .))}}
+        {{template "april::card" (dict
+            "Title" "Sales"
+            "TitleAttrs" (dict "class" "text-sm font-medium")
+            "Content" (render "sidebar-demo.content-6" .))}}
+        {{template "april::card" (dict
+            "Title" "Active now"
+            "TitleAttrs" (dict "class" "text-sm font-medium")
+            "Content" (render "sidebar-demo.content-7" .))}}
+    </div>
+</main>
+{{end}}
+
+{{define "sidebar-demo.sidebar-layout"}}
+{{template "april::sidebar" (dict
+    "Slot" (render "sidebar-demo.sidebar" .)
+    "Variant" "floating"
+    "Collapsible" "icon"
+    "Header" (render "sidebar-demo.header" .)
+    "Content" (render "sidebar-demo.content-2" .)
+    "Footer" (render "sidebar-demo.footer" .))}}
+{{template "april::sidebar-inset" (dict "Slot" (render "sidebar-demo.sidebar-inset" .))}}
+{{end}}
