@@ -161,7 +161,7 @@ func NewPage(slug, title, description string) Page {
 	}
 	now := time.Now()
 	dates := map[string]string{}
-	for _, days := range []int{-365, -30, -10, -1, 0, 1, 7, 10, 14, 30, 365} {
+	for _, days := range []int{-365, -30, -10, -1, 0, 1, 2, 7, 10, 14, 30, 365} {
 		dates[strconv.Itoa(days)] = now.AddDate(0, 0, days).Format(time.DateOnly)
 	}
 	return Page{

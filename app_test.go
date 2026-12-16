@@ -56,3 +56,12 @@ func TestEditorAssetsLoadOnlyOnEditorPages(t *testing.T) {
 	client.Get("/docs/" + DocsVersion + "/components/editor").AssertSee("/vendor/april/editor.js")
 	client.Get("/docs/" + DocsVersion + "/components/button").AssertDontSee("/vendor/april/editor.js")
 }
+
+func TestPreviewDatesCoverEveryOffsetUsedByPreviews(t *testing.T) {
+	dates := NewPage("", "", "").Dates
+	for _, days := range []string{"-10", "-1", "0", "2", "10", "14"} {
+		if dates[days] == "" {
+			t.Errorf("missing preview date for offset %s", days)
+		}
+	}
+}
